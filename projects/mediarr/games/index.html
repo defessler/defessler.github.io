@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Game ROMs · Mediarr</title>
-  <meta name="description" content="ROMarr: add a game to a Wanted list and it finds, downloads, and files the ROM by platform.">
+  <meta name="description" content="ROMarr finds and files game ROMs. RomM turns them into a library you can play in the browser.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Game ROMs · Mediarr">
-  <meta property="og:description" content="ROMarr: add a game to a Wanted list and it finds, downloads, and files the ROM by platform.">
+  <meta property="og:description" content="ROMarr finds and files game ROMs. RomM turns them into a library you can play in the browser.">
   <meta property="og:type" content="website">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQB4BCN1CH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YQB4BCN1CH');</script><script src="/js/insights.js" defer></script></head>
 <body>
@@ -52,6 +52,8 @@
 <li class="toc-h3"><a href="#covers-and-descriptions-need-a-key-from-you">Covers and Descriptions Need a Key From You</a></li>
 <li class="toc-h3"><a href="#why-its-wired-differently">Why It&#39;s Wired Differently</a></li>
 <li class="toc-h2"><a href="#being-straight-about-coverage">Being Straight About Coverage</a></li>
+<li class="toc-h2"><a href="#romm-your-game-library">RomM: Your Game Library</a></li>
+<li class="toc-h3"><a href="#what-the-installer-sets-up-2">What the Installer Sets Up</a></li>
 <li class="toc-h2"><a href="#or-just-drop-files-in">Or Just Drop Files In</a></li>
 <li class="toc-h2"><a href="#if-something-looks-wrong">If Something Looks Wrong</a></li>
 </ol></div>
@@ -88,13 +90,14 @@
 </nav>
 <main id="main" class="doc-content">
 <h1>Game ROMs</h1>
-<p class="doc-lede">The Sonarr pattern, pointed at game ROMs.</p>
-<p>This page is meant to talk about ROMarr and how to set it up.</p>
+<p class="doc-lede">The Sonarr pattern, pointed at game ROMs, with a Plex for games on top.</p>
+<p>This page covers ROMarr and RomM and how to set them up.</p>
 <p>ROMarr is an *arr for game ROMs. You add a game to its Wanted list. It searches your indexers through Prowlarr, sends the best release to qBittorrent or SABnzbd, and files the finished ROM under <code>Media/Games/&lt;platform&gt;</code>.</p>
+<p>RomM is where you play them. It&#39;s to games what Plex is to movies. It scans <code>Media/Games</code>, matches each file to a game, pulls in covers and descriptions, and plays most retro platforms right in your browser. See <a href="#romm-your-game-library">RomM: Your Game Library</a> below.</p>
 <blockquote>
-<p><strong>In one sentence:</strong> turn on ROMarr, open it, and add a game to Wanted.</p>
+<p><strong>In one sentence:</strong> turn on ROMarr and RomM, add a game to ROMarr&#39;s Wanted list, and play it in RomM once it lands.</p>
 </blockquote>
-<p>It&#39;s opt-in and off by default, like everything on the reading page. It&#39;s also marked beta. We&#39;ve tested the wiring against ROMarr&#39;s own source. It hasn&#39;t run on a live NAS yet. Expect a rough edge or two.</p>
+<p>Both are opt-in and off by default, like everything on the reading page. Both are also marked beta. We&#39;ve tested the wiring against each project&#39;s own source. Neither has run on a live NAS yet. Expect a rough edge or two.</p>
 <h2 id="turning-it-on">Turning It On</h2>
 <p>Tick &quot;ROMarr&quot; under &quot;Games&quot; on the Configure screen. You can also set <code>ENABLE_ROMARR=true</code> in the NAS&#39;s <code>.env</code> and re-run. It answers on <code>http://&lt;NAS-IP&gt;:49162</code>.</p>
 <p>The first thing to do after install is open it, because of how its login works:</p>
@@ -130,15 +133,38 @@
 <h2 id="being-straight-about-coverage">Being Straight About Coverage</h2>
 <p>General-purpose indexers carry very little in the way of ROMs. Most of what ROMarr finds comes from trackers you add to Prowlarr yourself. Which ones you add is your call. Expect a much lower hit rate than Sonarr gives you for TV, at least until you&#39;ve added a source that carries games.</p>
 <p>Whether a given ROM is yours to download is also your call, not ours. The installer adds no game-specific sources for you.</p>
+<h2 id="romm-your-game-library">RomM: Your Game Library</h2>
+<p>Tick &quot;RomM&quot; under &quot;Games&quot; on the Configure screen, or set <code>ENABLE_ROMM=true</code> and re-run. It answers on <code>http://&lt;NAS-IP&gt;:49165</code>.</p>
+<p>What you get:</p>
+<ul>
+<li>A library - Every game in <code>Media/Games</code> with its cover, screenshots and description, sorted by platform.</li>
+<li>Play in the browser - Most retro consoles run right in the page, through EmulatorJS. Nothing to install on the device you play on.</li>
+<li>Saves on the NAS - Saves and save states live in RomM, so you can pick a game up on another device.</li>
+<li>Other devices - Handhelds and emulator frontends can pull games straight from it.</li>
+</ul>
+<h3 id="what-the-installer-sets-up-2">What the Installer Sets Up</h3>
+<ul>
+<li>Your login - RomM&#39;s admin is your arr username (or <code>admin</code> if you didn&#39;t set one) with <code>ARR_PASSWORD</code>. You sign straight in, with no setup screen. RomM wants a password of 6 or more characters. With a shorter one the installer warns and leaves the admin for you to create on RomM&#39;s first screen.</li>
+<li>The library - <code>Media/Games</code> is mounted where RomM expects its ROMs, so the <code>&lt;platform&gt;</code> folders ROMarr makes are the ones RomM reads. A first scan runs straight after install.</li>
+<li>New games - RomM watches the folder and scans again a few minutes after anything changes. There&#39;s a nightly rescan too, as a net under both.</li>
+<li>The ROMarr link - With ROMarr on, ROMarr&#39;s library becomes a RomM one. ROMarr then tells RomM about each game it imports and links to the game&#39;s RomM page. If you set up your own library in ROMarr, the installer leaves it alone.</li>
+<li>Metadata - Hasheous and LaunchBox need no account, so games get matched and get covers with no keys at all. LaunchBox&#39;s data downloads overnight, so expect better matches after the first night. The IGDB and SteamGridDB keys from the section above go to RomM as well.</li>
+<li>Its database - RomM keeps its library in its own MariaDB container. The passwords are generated for you into <code>romm/secrets</code> in your install directory. They never go into <code>.env</code>, and they&#39;re never changed, because MariaDB only reads its password once.</li>
+</ul>
+<p>RomM works without ROMarr too. Copy ROMs into <code>Media/Games/&lt;platform&gt;</code> yourself and it picks them up. The platform folder names are RomM&#39;s short names, like <code>snes</code>, <code>gba</code>, <code>n64</code> or <code>psx</code>. RomM&#39;s <a href="https://docs.romm.app/latest/Getting-Started/Folder-Structure/">folder structure docs</a> list them all.</p>
+<div class="callout callout-note"><p><span class="callout-label">Note:</span> we haven&#39;t yet checked that every platform folder name ROMarr writes matches the one RomM reads. ROMarr was built against RomM first, so they should line up. If a platform shows up empty in RomM, that&#39;s the first thing to look at.</p></div>
 <h2 id="or-just-drop-files-in">Or Just Drop Files In</h2>
 <p><code>Media/Games</code> works as a plain folder whether or not ROMarr is doing the finding:</p>
 <pre><code class="hljs">&lt;your data root&gt;/Media/Games/</code></pre>
-<p>Check out ROMarr&#39;s own Settings → Libraries if you&#39;d rather it filed into RomM, Gaseous, or Retrom. It supports all three. We don&#39;t install any of them. You&#39;d point ROMarr at one you already run.</p>
+<p>ROMarr can also file into Gaseous or Retrom, under its own Settings → Libraries. We don&#39;t install either. You&#39;d point ROMarr at one you already run.</p>
 <h2 id="if-something-looks-wrong">If Something Looks Wrong</h2>
 <ul>
 <li>ROMarr finds nothing at all - The Prowlarr link didn&#39;t land. The install log says so with a warning. Re-run the configure step. You can also add it by hand under ROMarr → Settings → Indexers with <code>http://prowlarr:9696</code> and the key from Prowlarr → Settings → General.</li>
 <li>Downloads finish but never import - Look at the path mappings under ROMarr → Settings → General. They should match the two in the list above.</li>
 <li>The tile is grey on the Done screen - ROMarr loads its platform catalog on first boot. Give it a minute and re-check.</li>
+<li>RomM&#39;s tile is grey - RomM waits for its database, then runs its migrations, on first boot. That takes a minute or two. Re-check before you go digging.</li>
+<li>RomM shows a setup screen instead of a login - The installer couldn&#39;t create the admin, and the install log says why. Usually <code>ARR_PASSWORD</code> is shorter than 6 characters. Create the admin on that screen, then link ROMarr to it under ROMarr → Settings → Libraries.</li>
+<li>A game is in <code>Media/Games</code> but not in RomM - Its folder name probably isn&#39;t one RomM knows. Rename the platform folder to RomM&#39;s short name, or map the folder to a platform in RomM&#39;s library settings.</li>
 </ul>
 
 <div class="doc-pager"><a class="pager-prev" href="../reading/">Comics, Manga &amp; Books</a><span class="pager-spacer"></span><a class="pager-next" href="../music/">Music</a></div></main>
