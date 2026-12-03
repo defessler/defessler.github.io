@@ -760,7 +760,8 @@ Unreal review needs: the engine, the project and plugin files, each
 changed module's <code>Build.cs</code>, the CoreRedirects, the callers of each
 changed function, and for every changed Blueprint a semantic diff
 against its exact base, with no editor and nothing exported by hand. It
-reads, and it never writes to your project.</p>
+reads. The one thing it can add to a git repo is a Git LFS object,
+fetched into the repo's LFS cache to read a Blueprint's old side.</p>
 <p><strong>Blueprints get their own checklist, and findings cite nodes.</strong> A
 Blueprint takes eleven rows of its own, from control flow to renamed
 bindings. A finding reads <code>&lt;asset&gt; · &lt;graph&gt; · &lt;node&gt;</code> and says whether
@@ -1396,7 +1397,7 @@ and never overwritten. <a href="goals.html">Goals &amp; Status</a> tracks distan
 including the goals still unmet.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 1:58 PM PST / 4:58 PM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 2:04 PM PST / 5:04 PM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the

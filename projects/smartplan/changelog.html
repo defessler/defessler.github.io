@@ -1110,9 +1110,10 @@ takes. For every changed asset it runs smartdiff with no editor, from
 the exact base: the revision a shelf was made against, or <code>#have</code> by
 number, with a file that needs resolve named as a gap. It lists each
 name a Blueprint removed or renamed, and what still names it in C++ and
-in other assets' name tables. It runs only p4 and git verbs that read,
-refuses any other before it starts, and writes only outside the
-project.</p>
+in other assets' name tables. Its own calls run only p4 and git verbs
+that read, and it refuses any other before it starts. It writes only
+outside the project. For a Blueprint, smartdiff's <code>bp_prepare.py</code> adds
+<code>git lfs smudge</code>, which can fill the repo's LFS cache.</p>
 <p><strong>A Blueprint has its own checklist.</strong> The new
 <code>references/blueprint-review-standards.md</code> has eleven rows: control and
 data flow, disconnected and disabled nodes, defaults, latent and
@@ -1142,7 +1143,7 @@ release also carries v4.179.0's pre-publication review fixes: the
 Copilot verifier profile's Sol references, and three dated notes.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 1:58 PM PST / 4:58 PM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 2:04 PM PST / 5:04 PM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
