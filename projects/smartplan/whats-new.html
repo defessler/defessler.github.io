@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.180.0 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.180.1 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,6 +688,7 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
+<li><a href="#since-2026-12-03-v41801">Since 2026-12-03 (v4.180.1)</a></li>
 <li><a href="#since-2026-12-03-v41800">Since 2026-12-03 (v4.180.0)</a></li>
 <li><a href="#since-2026-12-03-v41790">Since 2026-12-03 (v4.179.0)</a></li>
 <li><a href="#since-2026-11-25-v41780">Since 2026-11-25 (v4.178.0)</a></li>
@@ -750,9 +751,16 @@ footer p { margin: 0; }
 <li><a href="#where-to-go-next">Where to go next</a></li>
 </ul>
 </details>
-<p><em>Updated 2026-12-03, v4.180.0. Newest first, back to v4.59.0. Older windows
+<p><em>Updated 2026-12-03, v4.180.1. Newest first, back to v4.59.0. Older windows
 are in git. The <a href="changelog.html">changelog</a> has per-release detail for the
 fourteen most recent releases.</em></p>
+<h2 id="since-2026-12-03-v41801">Since 2026-12-03 (v4.180.1)</h2>
+<p><strong>A git or p4 left in your project can't run instead of the real one.</strong>
+The review scripts look both up on PATH themselves, and skip your
+current folder and anything inside the project. On Windows a bare name
+would otherwise pick up a planted copy first.</p>
+<p><strong>The Getting Started review step shows the new report</strong>, with its
+<code>Build: not run</code> line.</p>
 <h2 id="since-2026-12-03-v41800">Since 2026-12-03 (v4.180.0)</h2>
 <p><strong>Review a Blueprint from a pending changelist.</strong> smartreview's new
 <code>ue_context.py</code> takes a changelist number, or git, and gathers what an
@@ -1397,7 +1405,7 @@ and never overwritten. <a href="goals.html">Goals &amp; Status</a> tracks distan
 including the goals still unmet.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 2:06 PM PST / 5:06 PM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 2:53 PM PST / 5:53 PM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the

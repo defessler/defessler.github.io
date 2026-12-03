@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.180.0 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.180.1 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-04-the-skills-get-shorter-and-the-caps-come-down-to-hold-it-v41670">2026-11-04 · The skills get shorter, and the caps come down to hold it (v4.167.0)</a></li>
 <li><a href="#2026-11-11-smartdiffs-summary-and-notes-use-the-full-width-v41680">2026-11-11 · smartdiff's summary and notes use the full width (v4.168.0)</a></li>
 <li><a href="#2026-11-11-smartdiff-reads-a-shelved-changelist-names-every-file-and-shows-added-values-v41690">2026-11-11 · smartdiff reads a shelved changelist, names every file, and shows added values (v4.169.0)</a></li>
 <li><a href="#2026-11-11-fable-52-and-gemini-4-carbon-land-in-the-registry-and-the-data-is-eight-days-fresher-v41700">2026-11-11 · Fable 5.2 and Gemini 4 Carbon land in the registry, and the data is eight days fresher (v4.170.0)</a></li>
@@ -702,48 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-11-25-smartdiff-reads-blueprints-from-their-files-with-no-editor-v41780">2026-11-25 · smartdiff reads Blueprints from their files, with no editor (v4.178.0)</a></li>
 <li><a href="#2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</a></li>
 <li><a href="#2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</a></li>
+<li><a href="#2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-04-the-skills-get-shorter-and-the-caps-come-down-to-hold-it-v41670">2026-11-04 · The skills get shorter, and the caps come down to hold it (v4.167.0)</h2>
-<p><strong>Twenty-one skill files lose 4%</strong> with no rule lost. The author asked
-for every skill compressed. Seven companion and router bodies and six
-harness references went 249,264 to 239,334 bytes. Each leaf wrote a
-numbered inventory of every rule, figure, name and path before it
-edited, and an Opus verifier checked the new text against that list
-and against its own word diff. The verifiers found 18 dropped clauses
-and 7 tightened table cells, all restored before the commit. One of
-the 18 was the line <code>scripts/chat-export.py</code> anchors on, which no gate
-checks. The 30% the plan hoped for wasn't there: under "no rule lost",
-with frontmatter, headings, fenced shapes, tables and the 58 lines the
-Copilot export asserts all frozen, these files hold about 3 to 8% of
-slack. The remaining references weren't touched, since they'd yield
-the same for the same spend.</p>
-<p><strong>Ten gate (i) caps come down</strong> to the new sizes plus 282 to 497 bytes
-of headroom, so the saving holds. <code>smartplan/SKILL.md</code> goes to 11KB,
-<code>flow.md</code> to 20.75KB, <code>routing.md</code> to 20KB, <code>modes.md</code> to 14.75KB,
-<code>copilot.md</code> to 27.25KB, <code>m365-copilot.md</code> to 22.25KB,
-<code>smartvoice/SKILL.md</code> to 12.75KB, <code>smartreview/SKILL.md</code> to 9.5KB,
-<code>smartwiki/SKILL.md</code> to 9.25KB and <code>smartdiagram/SKILL.md</code> to 5KB. The
-M4 table carries each rationale.</p>
-<p><strong>smartreview reviews web UI.</strong> A second standards doc,
-<code>web-ui-review-standards.md</code>, holds HTML and CSS to 51 rows condensed
-from hallmark's anti-slop gates (MIT, with its notice): a Surface
-selector, a waivable mark for model reflexes, and four breaking classes
-for the hunt. Themes, photos and the linter stay in hallmark.</p>
-<p><strong>TODO.md is a list of links.</strong> Each item has a page under <code>docs/todo/</code>
-with What, Why and Done when, so the BuildPipeline dashboard can open
-one.</p>
-<p><strong>The rulebook</strong> (added after the release, same day). The inventories
-the compression waves wrote, plus fresh ones for the untouched
-references, rewritten as 2,414 plain one-line statements across 18
-files under <code>docs/rulebook/</code>. <code>scripts/build-rulebook.py</code> renders
-them into <code>docs/examples/rulebook.html</code>, with a filter box and a skill
-nav. Three sources aren't restated because they're already tables or
-checklists: <code>model-classes.md</code> and smartreview's two standards docs.</p>
 <h2 id="2026-11-11-smartdiffs-summary-and-notes-use-the-full-width-v41680">2026-11-11 · smartdiff's summary and notes use the full width (v4.168.0)</h2>
 <p><strong>The 72-character cap is gone.</strong> The author asked for the page
 smartdiff renders to lose any max width, "in particular on the
@@ -1141,9 +1105,27 @@ workspace byte for byte unchanged. It runs in oracle stage (l). The
 smartdiff self-tests check the evidence file and node-cited rows. This
 release also carries v4.179.0's pre-publication review fixes: the
 Copilot verifier profile's Sol references, and three dated notes.</p>
+<h2 id="2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</h2>
+<p><strong>The review scripts find git and p4 themselves.</strong> On Windows, a bare
+<code>git</code> or <code>p4</code> runs a copy in the current folder before anything on
+PATH. The pack is meant to run from the project folder, so a <code>git.exe</code>
+left there would have run in place of the real one. smartreview's
+<code>ue_context.py</code> and smartdiff's <code>bp_prepare.py</code>, <code>diffview.py</code> and
+<code>trail.py</code> now look git and p4 up in full PATH folders only, never the
+current folder or one inside the project, and say so when no copy is
+left. v4.180.0's pre-publication review flagged it. It wasn't new in
+that release.</p>
+<p><strong>Two tests the review asked for.</strong> The ue-context self-test now plants
+a <code>git</code> in a fixture project, both on PATH and as <code>.</code>, and checks it
+never runs. It also gives <code>--files</code> a path on another drive and checks
+the run exits 3 with a cause. It's at 37 checks.</p>
+<p><strong>The Getting Started review step shows the new report.</strong> Step 7's
+sample and video carry the <code>Engine:</code>, <code>Blueprint assets:</code> and
+<code>Build: not run</code> lines an Unreal review now writes. The video also pans
+the re-rendered turret demo.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 2:06 PM PST / 5:06 PM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 2:53 PM PST / 5:53 PM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
