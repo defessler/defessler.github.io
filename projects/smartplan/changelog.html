@@ -1113,19 +1113,23 @@ left there would have run in place of the real one. smartreview's
 <code>ue_context.py</code> and smartdiff's <code>bp_prepare.py</code>, <code>diffview.py</code> and
 <code>trail.py</code> now look git and p4 up in full PATH folders only, never the
 current folder or one inside the project, and say so when no copy is
-left. v4.180.0's pre-publication review flagged it. It wasn't new in
-that release.</p>
+left. On Windows only an <code>.exe</code> counts. A <code>.bat</code> or <code>.cmd</code> wrapper
+would run through cmd.exe, which Python doesn't quote arguments for, so
+a depot path with <code>&amp;</code> in it could start a command. v4.180.0's
+pre-publication review flagged the planting risk, and this release's
+review caught the wrapper case before it shipped.</p>
 <p><strong>Two tests the review asked for.</strong> The ue-context self-test now plants
 a <code>git</code> in a fixture project, both on PATH and as <code>.</code>, and checks it
 never runs. It also gives <code>--files</code> a path on another drive and checks
-the run exits 3 with a cause. It's at 37 checks.</p>
+the run exits 3 with a cause, and that a <code>.cmd</code>, <code>.bat</code> or <code>.com</code>
+wrapper ahead of git on PATH is never picked. It's at 38 checks.</p>
 <p><strong>The Getting Started review step shows the new report.</strong> Step 7's
 sample and video carry the <code>Engine:</code>, <code>Blueprint assets:</code> and
 <code>Build: not run</code> lines an Unreal review now writes. The video also pans
 the re-rendered turret demo.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 2:53 PM PST / 5:53 PM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 2:59 PM PST / 5:59 PM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
