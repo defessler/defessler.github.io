@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.179.0 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.180.0 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-04-copilot-sessions-run-on-luna-and-probes-5-and-6-run-on-copilot-v41660">2026-11-04 · Copilot sessions run on Luna, and Probes 5 and 6 run on Copilot (v4.166.0)</a></li>
 <li><a href="#2026-11-04-the-skills-get-shorter-and-the-caps-come-down-to-hold-it-v41670">2026-11-04 · The skills get shorter, and the caps come down to hold it (v4.167.0)</a></li>
 <li><a href="#2026-11-11-smartdiffs-summary-and-notes-use-the-full-width-v41680">2026-11-11 · smartdiff's summary and notes use the full width (v4.168.0)</a></li>
 <li><a href="#2026-11-11-smartdiff-reads-a-shelved-changelist-names-every-file-and-shows-added-values-v41690">2026-11-11 · smartdiff reads a shelved changelist, names every file, and shows added values (v4.169.0)</a></li>
@@ -702,35 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-11-21-smartdiffs-trail-mode-shows-the-unreal-assets-an-agent-changed-through-aethyr-v41770">2026-11-21 · smartdiff's trail mode shows the Unreal assets an agent changed through Aethyr (v4.177.0)</a></li>
 <li><a href="#2026-11-25-smartdiff-reads-blueprints-from-their-files-with-no-editor-v41780">2026-11-25 · smartdiff reads Blueprints from their files, with no editor (v4.178.0)</a></li>
 <li><a href="#2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</a></li>
+<li><a href="#2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-04-copilot-sessions-run-on-luna-and-probes-5-and-6-run-on-copilot-v41660">2026-11-04 · Copilot sessions run on Luna, and Probes 5 and 6 run on Copilot (v4.166.0)</h2>
-<p><strong>Luna is the Copilot session to run.</strong> T48 and T49 tried pricier
-Copilot sessions with smartplan loaded on a coding task. On CLI 1.0.105
-GPT-6.1 Sol stopped on Copilot's content filter in 15 of 18 runs, Astra
-in its one run, and Sonnet 5.5 never called the skill from a
-<code>/smartplan</code> prompt. A shorter reference list cleared the block on one
-task and not on the other. <code>copilot.md</code> now says only Luna is known to
-load the skill cleanly and recommends a Luna session. Sol's three clean
-runs also edited every file itself and sent no Luna leaf, so the Luna
-bounce rate is still unmeasured.</p>
-<p><strong>Probes 5 and 6 on Copilot.</strong> Probe 5 gains a Copilot form that can
-fail. It switches off <code>smartcost</code> and names a mode, and a control run
-with the part on shows the difference. Luna kept the switch but didn't
-say the part was off, which is now a TODO. Probe 6 ran on the Gemini
-3.8 Flash verifier seat and passed, though it read the fixture's answer
-key.</p>
-<p><strong>The turret demo can't go stale quietly.</strong> Its generator moved into
-<code>scripts/make_turret_demo.py</code>. The page carries the hash of the
-<code>diffview.py</code> that rendered it, and check.sh gate (aa) fails when that
-hash no longer matches.</p>
-<p><strong>Gate (i)'s cap on <code>m365-copilot.md</code> rises to 22.75KB</strong>, ahead of its
-next edit. That file is never pasted into Agent Builder, so the
-8,000-character field cap doesn't apply to it.</p>
 <h2 id="2026-11-04-the-skills-get-shorter-and-the-caps-come-down-to-hold-it-v41670">2026-11-04 · The skills get shorter, and the caps come down to hold it (v4.167.0)</h2>
 <p><strong>Twenty-one skill files lose 4%</strong> with no rule lost. The author asked
 for every skill compressed. Seven companion and router bodies and six
@@ -1117,9 +1094,55 @@ research/2026-12-03-sweep.md.</p>
 quick picks carry the new rows and prices. The quick picks add GPT-6.2
 Sol, GPT-6.2 Astra and Gemini 4 Neon with no score, since the frozen
 index never measured them. The rulebook is re-rendered.</p>
+<h2 id="2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</h2>
+<p>The author passed on five requests from a review of a pending
+Perforce changelist, where getting an exact base-against-current
+Blueprint diff took manual setup and a local export of the base. The
+goal they set: pick a pending changelist, get the semantic diff and the
+affected callers, and write a node-cited report without exporting
+anything by hand or guessing which checklist applies.</p>
+<p><strong>One command gathers the review's context.</strong> smartreview's new
+<code>scripts/ue_context.py --out &lt;work&gt;/ctx --p4 -c &lt;CL&gt;</code> (or git) writes a
+context pack: the engine version, the <code>.uproject</code> and <code>.uplugin</code>, each
+changed module's <code>Build.cs</code> dependencies, the <code>[CoreRedirects]</code>, the
+changed C++ functions and their callers, and the checklist each file
+takes. For every changed asset it runs smartdiff with no editor, from
+the exact base: the revision a shelf was made against, or <code>#have</code> by
+number, with a file that needs resolve named as a gap. It lists each
+name a Blueprint removed or renamed, and what still names it in C++ and
+in other assets' name tables. It runs only p4 and git verbs that read,
+refuses any other before it starts, and writes only outside the
+project.</p>
+<p><strong>A Blueprint has its own checklist.</strong> The new
+<code>references/blueprint-review-standards.md</code> has eleven rows: control and
+data flow, disconnected and disabled nodes, defaults, latent and
+delegate behavior, replication and authority, hard references, renamed
+or removed bindings, Tick cost, casts and validity, and the Construction
+Script. A C++ file takes the C++ rows and an asset takes these.
+Neither gets its rows marked all N/A any more.</p>
+<p><strong>Findings cite nodes.</strong> An asset finding reads
+<code>&lt;asset&gt; · &lt;graph&gt; · &lt;node&gt;</code> and ends <code>(observed)</code> or
+<code>(not verified: &lt;why&gt;)</code>. smartdiff's new <code>--evidence</code> writes every
+asset change with its graph, node object name and NodeGuid, which is
+what a finding cites. <code>--review</code> shows those rows on their asset.</p>
+<p><strong>A review builds nothing.</strong> The report gains <code>Build: not run</code>, or the
+command that ran. A compile error with no build reads "won't compile
+(not built)". The editor export stays out of a read-only review unless
+the user asks.</p>
+<p><strong>Discovery.</strong> <code>copilot-export.sh</code> now fails if the bundle loses any
+file of the review chain. <code>copilot skill list</code> lists smartreview from
+the bundle. The Blueprint doc says how to reach Aethyr from a workspace
+root above the project.</p>
+<p><strong>Checked.</strong> The new <code>ue-context-selftest.py</code> runs a shelved changelist
+end to end against a stand-in p4 that serves the fixture Blueprint's
+two revisions, then an opened one and a git one, and holds the
+workspace byte for byte unchanged. It runs in oracle stage (l). The
+smartdiff self-tests check the evidence file and node-cited rows. This
+release also carries v4.179.0's pre-publication review fixes: the
+Copilot verifier profile's Sol references, and three dated notes.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 11:24 AM PST / 2:24 PM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 1:48 PM PST / 4:48 PM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the

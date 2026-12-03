@@ -83,7 +83,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <body>
 <div class="layout">
 <nav id="nav" aria-label="Skills">
-  <p class="brand">smartplan rulebook<small>2,488 one-liners · 2026-12-03</small></p>
+  <p class="brand">smartplan rulebook<small>2,527 one-liners · 2026-12-03</small></p>
   <div class="nav-group">Router</div>
 <a href="#smartplan" data-sec="smartplan"><span>smartplan</span><span class="n">138</span></a>
 <div class="nav-group">Parts</div>
@@ -101,17 +101,17 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <a href="#copilot-cli" data-sec="copilot-cli"><span>Copilot CLI</span><span class="n">155</span></a>
 <a href="#m365-copilot" data-sec="m365-copilot"><span>M365 Copilot</span><span class="n">102</span></a>
 <div class="nav-group">Companions</div>
-<a href="#smartreview" data-sec="smartreview"><span>smartreview</span><span class="n">107</span></a>
+<a href="#smartreview" data-sec="smartreview"><span>smartreview</span><span class="n">143</span></a>
 <a href="#smartvoice" data-sec="smartvoice"><span>smartvoice</span><span class="n">160</span></a>
 <a href="#smartwiki" data-sec="smartwiki"><span>smartwiki</span><span class="n">96</span></a>
-<a href="#smartdiff" data-sec="smartdiff"><span>smartdiff</span><span class="n">127</span></a>
+<a href="#smartdiff" data-sec="smartdiff"><span>smartdiff</span><span class="n">130</span></a>
 <a href="#smartdiagram" data-sec="smartdiagram"><span>smartdiagram</span><span class="n">54</span></a>
 </nav>
 <main>
   <div class="hero">
     <h1>Every rule, one line each.</h1>
     <p>The smartplan family's skill bodies and references, rewritten as plain one-line statements. One rule or figure per line. Numbers, names, paths and commands are kept exactly as the source has them.</p>
-    <p class="meta"><b>2,488</b> lines across <b>18</b> skills and reference sets, taken from the v4.178.0 tree on 2026-12-03. Three sources aren't restated because they're already tables or checklists: <code>model-classes.md</code> (the price registry), <code>cpp-review-standards.md</code> and <code>web-ui-review-standards.md</code>.</p>
+    <p class="meta"><b>2,527</b> lines across <b>18</b> skills and reference sets, taken from the v4.180.0 tree on 2026-12-03. Three sources aren't restated because they're already tables or checklists: <code>model-classes.md</code> (the price registry), <code>cpp-review-standards.md</code> and <code>web-ui-review-standards.md</code>.</p>
   </div>
   <div class="filter">
     <input id="q" type="search" placeholder="Filter lines, for example: cache, Luna, fail-twice, 1.25x" aria-label="Filter lines" autocomplete="off">
@@ -2539,7 +2539,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 </ol>
 <h3>Roster (dated 2026-11-02, re-read 2026-12-03)</h3>
 <ol>
-<li value="53"><span class="t">21 models (ms.date 2026-11-18, read 2026-12-03): Opus 5.5, Opus 5, Opus 4.8, Fable 5.2, Fable 5.1, Fable 5, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5, GPT-6.2 Sol, GPT-6.2 Astra, GPT-6 Astra, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-5.6 Terra, GPT-6 Luna, Grok 4.6 (GA), Mistral Large 4 (Preview), Mistral Medium 3.5 (Experimental, early-access Europe only).</span></li>
+<li value="53"><span class="t">21 models (ms.date 2026-11-18, read 2026-12-03): Opus 5.5, Opus 5, Opus 4.8, Fable 5.2, Fable 5.1, Fable 5, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5, GPT-6.2 Sol, GPT-6.2 Astra, GPT-6 Astra, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-5.6 Terra, GPT-6 Luna, Grok 4.6 (GA), Mistral Large 4 (Preview), Mistral Medium 3.5 (Experimental, early-access Europe only, retired 2026-11-30).</span></li>
 <li value="54"><span class="t">Microsoft retires Opus 4.8, Opus 5, Sonnet 4.6 and Sonnet 5 there on 2027-02-15, for Opus 5.5 and Sonnet 5.5.</span></li>
 <li value="55"><span class="t">The page dropped its by-region table.</span></li>
 <li value="56"><span class="t">GPT-5.6 Sol, GPT-5.6 Luna and GPT-5 Chat retired 2026-11-12.</span></li>
@@ -2607,7 +2607,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 </ol>
 </section>
 <section id="smartreview" class="skill">
-<header class="skill-head"><h2>smartreview</h2><p class="src">SKILL.md, completion-exemplar.md <span class="dot"></span> <span class="count" data-total="107">107 lines</span></p></header>
+<header class="skill-head"><h2>smartreview</h2><p class="src">SKILL.md, completion-exemplar.md <span class="dot"></span> <span class="count" data-total="143">143 lines</span></p></header>
 <h3>What it does</h3>
 <ol>
 <li value="1"><span class="t">Review one changelist or fileset and report in three ranked categories.</span></li>
@@ -2657,87 +2657,129 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <li value="36"><span class="t">The report template is fixed.</span></li>
 <li value="37"><span class="t">An empty category prints its heading and <code>none</code>. Silence reads as not looked at.</span></li>
 <li value="38"><span class="t">The standards line reads <code>cpp-review-standards.md · Engine: vanilla</code> (or custom, or unreal), plus where the Engine came from.</span></li>
-<li value="39"><span class="t">The [U] rows were last checked against UE 5.8. UE 5.9 is current at time of writing, and its re-check is open.</span></li>
-<li value="40"><span class="t">To see findings on their lines, save the report and pass it to smartdiff&#x27;s render as <code>--review &lt;report&gt;</code>.</span></li>
-<li value="41"><span class="t">smartreview is the merge gate over a whole fileset. smartcheck&#x27;s cpp-gamedev-check.md is the verify seat over one leaf&#x27;s diff.</span></li>
-<li value="42"><span class="t">Both reuse the taxonomy through the standards doc.</span></li>
-<li value="43"><span class="t">Name the category on every BREAKING row so reports collate on category · file:line.</span></li>
-<li value="44"><span class="t">Mark rows already filed by a leaf&#x27;s smartcheck as already-filed.</span></li>
-<li value="45"><span class="t">Review away from the author: hand it to the smartplan-verifier seat, which loads the skill read-only.</span></li>
-<li value="46"><span class="t">Fixes are always proposed, never applied by the reviewer.</span></li>
+<li value="39"><span class="t">A row&#x27;s <code>&lt;where&gt;</code> is <code>&lt;file&gt;:&lt;line&gt;</code>. An asset has no lines, so it&#x27;s <code>&lt;asset&gt; · &lt;graph&gt; · &lt;node&gt;</code>.</span></li>
+<li value="40"><span class="t">The [U] rows were last checked against UE 5.8. UE 5.9 is current at time of writing, and its re-check is open.</span></li>
+<li value="41"><span class="t">To see findings on their lines, save the report and pass it to smartdiff&#x27;s render as <code>--review &lt;report&gt;</code>.</span></li>
+<li value="42"><span class="t">smartreview is the merge gate over a whole fileset. smartcheck&#x27;s cpp-gamedev-check.md is the verify seat over one leaf&#x27;s diff.</span></li>
+<li value="43"><span class="t">Both reuse the taxonomy through the standards doc.</span></li>
+<li value="44"><span class="t">Name the category on every BREAKING row so reports collate on category · file:line.</span></li>
+<li value="45"><span class="t">Mark rows already filed by a leaf&#x27;s smartcheck as already-filed.</span></li>
+<li value="46"><span class="t">Review away from the author: hand it to the smartplan-verifier seat, which loads the skill read-only.</span></li>
+<li value="47"><span class="t">Fixes are always proposed, never applied by the reviewer.</span></li>
 </ol>
 <h3>Output register</h3>
 <ol>
-<li value="47"><span class="t">When the only reader is another model seat, free-text fields follow modes.md&#x27;s caveman register.</span></li>
-<li value="48"><span class="t">The free-text fields are <code>&lt;what&#x27;s wrong&gt;</code> and <code>&lt;why unsure&gt;</code>, not counts, rule IDs or headings.</span></li>
-<li value="49"><span class="t">The default for that case is max-savings (caveman ultra).</span></li>
-<li value="50"><span class="t">That default replaces smartplan&#x27;s per-harness shipped default, and the higher-set mode wins.</span></li>
-<li value="51"><span class="t">Paths, rule IDs, quoted code, and the BREAKING failure description stay verbatim.</span></li>
-<li value="52"><span class="t">Interactive output is full prose, per modes.md&#x27;s human-facing floor.</span></li>
+<li value="48"><span class="t">When the only reader is another model seat, free-text fields follow modes.md&#x27;s caveman register.</span></li>
+<li value="49"><span class="t">The free-text fields are <code>&lt;what&#x27;s wrong&gt;</code> and <code>&lt;why unsure&gt;</code>, not counts, rule IDs or headings.</span></li>
+<li value="50"><span class="t">The default for that case is max-savings (caveman ultra).</span></li>
+<li value="51"><span class="t">That default replaces smartplan&#x27;s per-harness shipped default, and the higher-set mode wins.</span></li>
+<li value="52"><span class="t">Paths, rule IDs, quoted code, and the BREAKING failure description stay verbatim.</span></li>
+<li value="53"><span class="t">Interactive output is full prose, per modes.md&#x27;s human-facing floor.</span></li>
 </ol>
 <h3>Hard rules</h3>
 <ol>
-<li value="53"><span class="t">Breaking first, even with 200 convention rows.</span></li>
-<li value="54"><span class="t">Exhaustive, not sampled.</span></li>
-<li value="55"><span class="t">Resolve the Profile first. An unset knob or token is N/A, never invented.</span></li>
-<li value="56"><span class="t">Do not guess. Flag ambiguity.</span></li>
-<li value="57"><span class="t">Reproduce before you file: name the input or path (check.md § Review / audit output).</span></li>
-<li value="58"><span class="t">An unreproducible finding is Ambiguous.</span></li>
-<li value="59"><span class="t">Respect enforcement tags. [U] rows are externally enforced. Change only project-choice rows.</span></li>
-<li value="60"><span class="t">Gated-off rows are N/A, not deleted, and appear in the tally.</span></li>
-<li value="61"><span class="t">Tiering follows smartroute. The convention pass is mechanical, and Cheap is fine for it.</span></li>
-<li value="62"><span class="t">The breaking hunt runs at least Mid.</span></li>
-<li value="63"><span class="t">The floor tracks the executor. A Sonnet- or Opus-authored diff gets Opus or comparable.</span></li>
-<li value="64"><span class="t">Below that floor, ask first (smartplan&#x27;s Seat ceiling). On a no, the seat runs the hunt and the report names the gap.</span></li>
-<li value="65"><span class="t">Inline unless the fileset will not fit one context.</span></li>
-<li value="66"><span class="t">Verify before merge (smartcheck). The floor holds at any size.</span></li>
-<li value="67"><span class="t">The verify is an independent check. This seat cannot be it, and it covers the fixes the review makes.</span></li>
-<li value="68"><span class="t">Inline completions ignore instruction files but read open tabs.</span></li>
-<li value="69"><span class="t">The changelog is <code>docs/changelogs/smartreview.md</code>, kept out of the shipped plugin.</span></li>
+<li value="54"><span class="t">Breaking first, even with 200 convention rows.</span></li>
+<li value="55"><span class="t">Exhaustive, not sampled.</span></li>
+<li value="56"><span class="t">Resolve the Profile first. An unset knob or token is N/A, never invented.</span></li>
+<li value="57"><span class="t">Do not guess. Flag ambiguity.</span></li>
+<li value="58"><span class="t">Reproduce before you file: name the input or path (check.md § Review / audit output).</span></li>
+<li value="59"><span class="t">An unreproducible finding is Ambiguous.</span></li>
+<li value="60"><span class="t">Read-only: a review builds, saves and syncs nothing unless asked, and reports a build only if one ran here.</span></li>
+<li value="61"><span class="t">Respect enforcement tags. [U] rows are externally enforced. Change only project-choice rows.</span></li>
+<li value="62"><span class="t">Gated-off rows are N/A, not deleted, and appear in the tally.</span></li>
+<li value="63"><span class="t">Tiering follows smartroute. The convention pass is mechanical, and Cheap is fine for it.</span></li>
+<li value="64"><span class="t">The breaking hunt runs at least Mid.</span></li>
+<li value="65"><span class="t">The floor tracks the executor. A Sonnet- or Opus-authored diff gets Opus or comparable.</span></li>
+<li value="66"><span class="t">Below that floor, ask first (smartplan&#x27;s Seat ceiling). On a no, the seat runs the hunt and the report names the gap.</span></li>
+<li value="67"><span class="t">Inline unless the fileset will not fit one context.</span></li>
+<li value="68"><span class="t">Verify before merge (smartcheck). The floor holds at any size.</span></li>
+<li value="69"><span class="t">The verify is an independent check. This seat cannot be it, and it covers the fixes the review makes.</span></li>
+<li value="70"><span class="t">Inline completions ignore instruction files but read open tabs.</span></li>
+<li value="71"><span class="t">The changelog is <code>docs/changelogs/smartreview.md</code>, kept out of the shipped plugin.</span></li>
 </ol>
 <h3>completion-exemplar.md</h3>
 <ol>
-<li value="70"><span class="t">The exemplar is a short source file showing the conventions, kept open in a tab.</span></li>
-<li value="71"><span class="t">Completions never read instruction files. Copilot custom instructions, AGENTS.md, the standards doc and resident rules reach Chat and agent only.</span></li>
-<li value="72"><span class="t">Completions read the code around the cursor and the open files.</span></li>
-<li value="73"><span class="t">Unmeasured: vendor docs say open files feed completions, and a language-server issue says sometimes only the focused file does. Run § Proving it works first.</span></li>
-<li value="74"><span class="t">Make one when asked for a completion or conventions exemplar, or for inline suggestions that follow house style.</span></li>
-<li value="75"><span class="t">One file per hand-written language.</span></li>
-<li value="76"><span class="t">Inputs: <code>{{STANDARDS}}</code> and the profile selector, the three knobs, and two or three real files the user names.</span></li>
-<li value="77"><span class="t">The real files supply comment voice, include grouping, and blank-line rhythm. Do not pick them from extensions.</span></li>
-<li value="78"><span class="t">An unset input asks, never invents. A guessed knob teaches the wrong style quietly.</span></li>
-<li value="79"><span class="t">Content is only correct code: no bad examples, no before/after, no commented anti-patterns.</span></li>
-<li value="80"><span class="t">Length is 80 to 150 lines. Dense beats thorough.</span></li>
-<li value="81"><span class="t">Show one instance of each rule: header and include order, naming for every kind, indentation and braces and line length from the knobs, comment style, null, error, ownership and containers, logging if the doc has rules, one complete realistic function.</span></li>
-<li value="82"><span class="t">Show [U] rules as the engine or toolchain requires.</span></li>
-<li value="83"><span class="t">Use synthetic names only (inventory, timer queue), no proprietary code.</span></li>
-<li value="84"><span class="t">It must parse cleanly with every symbol declared, because red squiggles pull suggestions toward fixing them.</span></li>
-<li value="85"><span class="t">Put it at <code>docs/conventions-exemplar.&lt;ext&gt;</code> or the project docs folder, outside build targets (Unreal: outside <code>Source/</code>).</span></li>
-<li value="86"><span class="t">The path does not matter to completions.</span></li>
-<li value="87"><span class="t">Check: run the review protocol on the exemplar against the same <code>{{STANDARDS}}</code> and expect zero CONVENTION and zero PRACTICE. Then compile or lint it standalone.</span></li>
-<li value="88"><span class="t">Use: open it in a tab beside the file you are writing, same language, and pin it.</span></li>
-<li value="89"><span class="t">Regenerate when the doc or a knob changes.</span></li>
-<li value="90"><span class="t">Proof is an A/B of about an hour, costing completions rather than chat credits.</span></li>
-<li value="91"><span class="t">Write 5 stubs with a one-line intent comment.</span></li>
-<li value="92"><span class="t">Arm A: target file only, accept the first suggestion, save.</span></li>
-<li value="93"><span class="t">Arm B: same stubs and model with the exemplar pinned.</span></li>
-<li value="94"><span class="t">Review both with the skill and compare CONVENTION counts.</span></li>
-<li value="95"><span class="t">No cut in arm B means the exemplar is not reaching completions. Do not maintain it.</span></li>
+<li value="72"><span class="t">The exemplar is a short source file showing the conventions, kept open in a tab.</span></li>
+<li value="73"><span class="t">Completions never read instruction files. Copilot custom instructions, AGENTS.md, the standards doc and resident rules reach Chat and agent only.</span></li>
+<li value="74"><span class="t">Completions read the code around the cursor and the open files.</span></li>
+<li value="75"><span class="t">Unmeasured: vendor docs say open files feed completions, and a language-server issue says sometimes only the focused file does. Run § Proving it works first.</span></li>
+<li value="76"><span class="t">Make one when asked for a completion or conventions exemplar, or for inline suggestions that follow house style.</span></li>
+<li value="77"><span class="t">One file per hand-written language.</span></li>
+<li value="78"><span class="t">Inputs: <code>{{STANDARDS}}</code> and the profile selector, the three knobs, and two or three real files the user names.</span></li>
+<li value="79"><span class="t">The real files supply comment voice, include grouping, and blank-line rhythm. Do not pick them from extensions.</span></li>
+<li value="80"><span class="t">An unset input asks, never invents. A guessed knob teaches the wrong style quietly.</span></li>
+<li value="81"><span class="t">Content is only correct code: no bad examples, no before/after, no commented anti-patterns.</span></li>
+<li value="82"><span class="t">Length is 80 to 150 lines. Dense beats thorough.</span></li>
+<li value="83"><span class="t">Show one instance of each rule: header and include order, naming for every kind, indentation and braces and line length from the knobs, comment style, null, error, ownership and containers, logging if the doc has rules, one complete realistic function.</span></li>
+<li value="84"><span class="t">Show [U] rules as the engine or toolchain requires.</span></li>
+<li value="85"><span class="t">Use synthetic names only (inventory, timer queue), no proprietary code.</span></li>
+<li value="86"><span class="t">It must parse cleanly with every symbol declared, because red squiggles pull suggestions toward fixing them.</span></li>
+<li value="87"><span class="t">Put it at <code>docs/conventions-exemplar.&lt;ext&gt;</code> or the project docs folder, outside build targets (Unreal: outside <code>Source/</code>).</span></li>
+<li value="88"><span class="t">The path does not matter to completions.</span></li>
+<li value="89"><span class="t">Check: run the review protocol on the exemplar against the same <code>{{STANDARDS}}</code> and expect zero CONVENTION and zero PRACTICE. Then compile or lint it standalone.</span></li>
+<li value="90"><span class="t">Use: open it in a tab beside the file you are writing, same language, and pin it.</span></li>
+<li value="91"><span class="t">Regenerate when the doc or a knob changes.</span></li>
+<li value="92"><span class="t">Proof is an A/B of about an hour, costing completions rather than chat credits.</span></li>
+<li value="93"><span class="t">Write 5 stubs with a one-line intent comment.</span></li>
+<li value="94"><span class="t">Arm A: target file only, accept the first suggestion, save.</span></li>
+<li value="95"><span class="t">Arm B: same stubs and model with the exemplar pinned.</span></li>
+<li value="96"><span class="t">Review both with the skill and compare CONVENTION counts.</span></li>
+<li value="97"><span class="t">No cut in arm B means the exemplar is not reaching completions. Do not maintain it.</span></li>
 </ol>
 <h3>project-overlay.md</h3>
 <ol>
-<li value="96"><span class="t">An overlay holds only a project&#x27;s changes to a shipped standards doc. The base keeps getting fixes.</span></li>
-<li value="97"><span class="t">It lives at the path the project&#x27;s instructions give for <code>{{STANDARDS}}</code>, else <code>REVIEW-STANDARDS.md</code> at the repo root.</span></li>
-<li value="98"><span class="t">A file there without <code>Extends:</code> is a full standards doc, used on its own.</span></li>
-<li value="99"><span class="t"><code>Extends:</code> names the base doc, a file in <code>references/</code> or a path. Load the base in full, then the overlay.</span></li>
-<li value="100"><span class="t"><code>## Profile</code> sets the base doc&#x27;s selector, its tokens, and the driver&#x27;s three knobs.</span></li>
-<li value="101"><span class="t">A Profile line counts as stated, so it beats detection. <code>UE:</code> beats the engine probe&#x27;s version.</span></li>
-<li value="102"><span class="t"><code>## Rows</code> adds rows, each with a new ID, a tag from the base legend, a severity from its map, and the failure in one line.</span></li>
-<li value="103"><span class="t">An added row runs like a base row and counts in the tally.</span></li>
-<li value="104"><span class="t"><code>## Changes</code> gives a base row a new severity or N/A, each with a reason.</span></li>
-<li value="105"><span class="t">A row the base marks engine- or build-enforced cannot be relaxed. Flag it under Ambiguous instead.</span></li>
-<li value="106"><span class="t"><code>## Procedure</code> adds steps after the base doc&#x27;s own.</span></li>
-<li value="107"><span class="t">The standards line names both docs, and a finding on an added row cites its ID.</span></li>
+<li value="98"><span class="t">An overlay holds only a project&#x27;s changes to a shipped standards doc. The base keeps getting fixes.</span></li>
+<li value="99"><span class="t">It lives at the path the project&#x27;s instructions give for <code>{{STANDARDS}}</code>, else <code>REVIEW-STANDARDS.md</code> at the repo root.</span></li>
+<li value="100"><span class="t">A file there without <code>Extends:</code> is a full standards doc, used on its own.</span></li>
+<li value="101"><span class="t"><code>Extends:</code> names the base doc, a file in <code>references/</code> or a path. Load the base in full, then the overlay.</span></li>
+<li value="102"><span class="t"><code>## Profile</code> sets the base doc&#x27;s selector, its tokens, and the driver&#x27;s three knobs.</span></li>
+<li value="103"><span class="t">A Profile line counts as stated, so it beats detection. <code>UE:</code> beats the engine probe&#x27;s version.</span></li>
+<li value="104"><span class="t"><code>## Rows</code> adds rows, each with a new ID, a tag from the base legend, a severity from its map, and the failure in one line.</span></li>
+<li value="105"><span class="t">An added row runs like a base row and counts in the tally.</span></li>
+<li value="106"><span class="t"><code>## Changes</code> gives a base row a new severity or N/A, each with a reason.</span></li>
+<li value="107"><span class="t">A row the base marks engine- or build-enforced cannot be relaxed. Flag it under Ambiguous instead.</span></li>
+<li value="108"><span class="t"><code>## Procedure</code> adds steps after the base doc&#x27;s own.</span></li>
+<li value="109"><span class="t">The standards line names both docs, and a finding on an added row cites its ID.</span></li>
+</ol>
+<h3>blueprint-review-standards.md</h3>
+<ol>
+<li value="110"><span class="t">A C++ file takes cpp-review-standards.md. An asset takes this doc. Neither takes the other&#x27;s rows.</span></li>
+<li value="111"><span class="t">A level (<code>.umap</code>) isn&#x27;t read yet, so it goes under Ambiguous as not reviewed.</span></li>
+<li value="112"><span class="t">Its rows count toward the driver&#x27;s one Checklist tally, once per asset.</span></li>
+<li value="113"><span class="t">Before the first row, run <code>ue_context.py --out &lt;work&gt;/ctx --p4 -c &lt;CL&gt;</code> (git: no <code>--p4 -c</code>) and read <code>context.md</code> first.</span></li>
+<li value="114"><span class="t">Each asset&#x27;s Base and Current name the revisions compared: a shelf&#x27;s base revision and the shelved file, or <code>#have</code> and the workspace file.</span></li>
+<li value="115"><span class="t">A <code>needs resolve</code> gap means the base isn&#x27;t exact. Say so and list the asset under Ambiguous.</span></li>
+<li value="116"><span class="t">An asset the pack didn&#x27;t compare is not reviewed, with the pack&#x27;s reason.</span></li>
+<li value="117"><span class="t">Cite <code>&lt;asset&gt; · &lt;graph&gt; · &lt;node&gt;</code>, the node&#x27;s object name from <code>bp-evidence.json</code>.</span></li>
+<li value="118"><span class="t">A variable or default cites its section and name: <code>&lt;asset&gt; · Variables · Health</code>.</span></li>
+<li value="119"><span class="t">A wire cites the node it runs into and names both ends in the text.</span></li>
+<li value="120"><span class="t">End each finding <code>(observed)</code> or <code>(not verified: &lt;why&gt;)</code>.</span></li>
+<li value="121"><span class="t">A BREAKING row is always observed. A concern you couldn&#x27;t verify goes under Ambiguous.</span></li>
+<li value="122"><span class="t">Eleven rows: control flow, data flow, disconnected and disabled nodes, defaults, latent and delegate behavior, replication and authority, hard asset references, renamed or removed bindings, Tick cost, casts and validity, Construction Script.</span></li>
+<li value="123"><span class="t">Sweep BP1, BP2, BP5, BP6, BP8 and BP10 in the breaking hunt first.</span></li>
+<li value="124"><span class="t">Compare defaults against the base revision, never against what looks reasonable.</span></li>
+<li value="125"><span class="t">A rename with no <code>[CoreRedirects]</code> entry, while something still names it, is BREAKING.</span></li>
+<li value="126"><span class="t">The files can&#x27;t show a level, an override in a child or a placed instance, runtime order between latent paths, or compile status. Each is not verified, never a PASS.</span></li>
+<li value="127"><span class="t">A review doesn&#x27;t build, compile, cook, sync, resolve, start the editor, or save an asset by default.</span></li>
+<li value="128"><span class="t"><code>bp_prepare.py --reader editor --run</code> starts an editor, so it runs only when the user asks, and the report says it ran.</span></li>
+<li value="129"><span class="t">The report adds <code>Build: not run</code>, or the command that ran and its result.</span></li>
+<li value="130"><span class="t">A compile error with no build reads &quot;won&#x27;t compile (not built)&quot;.</span></li>
+<li value="131"><span class="t">Aethyr&#x27;s <code>setup</code> writes the project&#x27;s <code>.mcp.json</code>, which a review started above the project doesn&#x27;t see.</span></li>
+<li value="132"><span class="t">Fix it by starting in the project folder, by <code>setup --user-scope</code>, or by a root <code>.mcp.json</code> entry from <code>config --client=&lt;client&gt;</code> with <code>AETHYR_PROJECT</code> set.</span></li>
+<li value="133"><span class="t">Copilot CLI also takes <code>--additional-mcp-config @&lt;file&gt;</code> for one session, and reads <code>.github/mcp.json</code>.</span></li>
+<li value="134"><span class="t">A Claude Code project server waits for one approval in an interactive session, and shows as pending until then.</span></li>
+<li value="135"><span class="t">In a review, use an MCP server&#x27;s read tools only.</span></li>
+</ol>
+<h3>ue_context.py</h3>
+<ol>
+<li value="136"><span class="t">One run gathers the engine, the .uproject and .uplugin, each changed module&#x27;s Build.cs, the CoreRedirects, the changed C++ functions and their callers, and the checklist each file takes.</span></li>
+<li value="137"><span class="t">With smartdiff beside it, it reads every changed asset with no editor and writes <code>bp-evidence.json</code> and <code>review.html</code>.</span></li>
+<li value="138"><span class="t">A changelist with nothing opened here reads its shelf. An opened file&#x27;s base is its have revision by number, and a newer head is noted.</span></li>
+<li value="139"><span class="t">Functions come from patterns, not a compiler. A caller is a text match or a name-table match, a lead to read.</span></li>
+<li value="140"><span class="t">A declaration and a comment aren&#x27;t callers. The engine&#x27;s own hooks (BeginPlay, Tick) get no caller list.</span></li>
+<li value="141"><span class="t">For a Blueprint, it lists each removed or renamed name and what still names it, in C++ and in other assets.</span></li>
+<li value="142"><span class="t">It runs only p4 and git verbs that read, refuses any other before it starts, and writes only under <code>--out</code>, which can&#x27;t be inside the project.</span></li>
+<li value="143"><span class="t">Exit 0 is a complete pack, 2 a pack with the gaps it lists, 3 no pack.</span></li>
 </ol>
 </section>
 <section id="smartvoice" class="skill">
@@ -3060,7 +3102,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 </ol>
 </section>
 <section id="smartdiff" class="skill">
-<header class="skill-head"><h2>smartdiff</h2><p class="src">SKILL.md, trail.md <span class="dot"></span> <span class="count" data-total="127">127 lines</span></p></header>
+<header class="skill-head"><h2>smartdiff</h2><p class="src">SKILL.md, trail.md <span class="dot"></span> <span class="count" data-total="130">130 lines</span></p></header>
 <h3>What it makes</h3>
 <ol>
 <li value="1"><span class="t">One self-contained HTML page per change set.</span></li>
@@ -3091,135 +3133,138 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <li value="20"><span class="t">bp_prepare lists changed assets and pulls each old revision.</span></li>
 <li value="21"><span class="t">The old revision comes from git <code>HEAD</code> (smudging Git LFS pointers) or p4 <code>#have</code>.</span></li>
 <li value="22"><span class="t">For a shelf, the old revision is the one the shelf was based on, and the new one is the shelved file.</span></li>
-<li value="23"><span class="t"><code>scripts/bp_read.py</code> then reads both revisions straight from their files as T3D text.</span></li>
-<li value="24"><span class="t">No editor runs, and it takes seconds.</span></li>
-<li value="25"><span class="t">A revision it can&#x27;t read prints a line and isn&#x27;t compared.</span></li>
-<li value="26"><span class="t"><code>--reader editor --run</code> exports it with <code>scripts/bp_export.py</code> in a headless <code>UnrealEditor-Cmd</code> instead. That&#x27;s Windows-only and takes 30 to 90 seconds.</span></li>
-<li value="27"><span class="t">The editor export needs the engine the <code>.uproject</code> names, installed from the launcher or passed with <code>--editor</code>, and a C++ project&#x27;s editor binaries built.</span></li>
-<li value="28"><span class="t">The editor export stages the old revision, and a shelved new one, under <code>Content/__SmartDiffOld/</code> while loading, because the engine will not load a package outside a content root.</span></li>
-<li value="29"><span class="t">The staged copy is removed afterwards.</span></li>
-<li value="30"><span class="t">Close the editor first so it does not pick up the staged copy.</span></li>
-<li value="31"><span class="t">If the run is killed, delete that folder yourself.</span></li>
-<li value="32"><span class="t">Read <code>&lt;work&gt;/bp/export.log</code> when an editor export doesn&#x27;t compare an asset.</span></li>
-<li value="33"><span class="t">Do not text-diff the T3D exports yourself. They are megabytes of path noise.</span></li>
-<li value="34"><span class="t">Step 4&#x27;s <code>--blueprints</code> reads the exports.</span></li>
-<li value="35"><span class="t">Levels (<code>.umap</code>) are skipped, and the Level Blueprint is not covered yet.</span></li>
-<li value="36"><span class="t">Materials, Sound Cues and other graph assets get a graph diff. Other asset types show the class name only.</span></li>
+<li value="23"><span class="t">The manifest names each side&#x27;s revision as <code>base</code> and <code>current</code>, so a review can show its base is exact.</span></li>
+<li value="24"><span class="t"><code>scripts/bp_read.py</code> then reads both revisions straight from their files as T3D text.</span></li>
+<li value="25"><span class="t">No editor runs, and it takes seconds.</span></li>
+<li value="26"><span class="t">A revision it can&#x27;t read prints a line and isn&#x27;t compared.</span></li>
+<li value="27"><span class="t"><code>--reader editor --run</code> exports it with <code>scripts/bp_export.py</code> in a headless <code>UnrealEditor-Cmd</code> instead. That&#x27;s Windows-only and takes 30 to 90 seconds.</span></li>
+<li value="28"><span class="t">The editor export needs the engine the <code>.uproject</code> names, installed from the launcher or passed with <code>--editor</code>, and a C++ project&#x27;s editor binaries built.</span></li>
+<li value="29"><span class="t">The editor export stages the old revision, and a shelved new one, under <code>Content/__SmartDiffOld/</code> while loading, because the engine will not load a package outside a content root.</span></li>
+<li value="30"><span class="t">The staged copy is removed afterwards.</span></li>
+<li value="31"><span class="t">Close the editor first so it does not pick up the staged copy.</span></li>
+<li value="32"><span class="t">If the run is killed, delete that folder yourself.</span></li>
+<li value="33"><span class="t">Read <code>&lt;work&gt;/bp/export.log</code> when an editor export doesn&#x27;t compare an asset.</span></li>
+<li value="34"><span class="t">Do not text-diff the T3D exports yourself. They are megabytes of path noise.</span></li>
+<li value="35"><span class="t">Step 4&#x27;s <code>--blueprints</code> reads the exports.</span></li>
+<li value="36"><span class="t">Levels (<code>.umap</code>) are skipped, and the Level Blueprint is not covered yet.</span></li>
+<li value="37"><span class="t">Materials, Sound Cues and other graph assets get a graph diff. Other asset types show the class name only.</span></li>
 </ol>
 <h3>Step 3: notes</h3>
 <ol>
-<li value="37"><span class="t">Write <code>&lt;work&gt;/notes.json</code>.</span></li>
-<li value="38"><span class="t"><code>_summary</code> is 2 to 3 sentences on what the set does and why.</span></li>
-<li value="39"><span class="t">Then one or two sentences per file on intent, keyed by file name or path suffix.</span></li>
-<li value="40"><span class="t">Write why, not what.</span></li>
-<li value="41"><span class="t">Skip obvious files.</span></li>
+<li value="38"><span class="t">Write <code>&lt;work&gt;/notes.json</code>.</span></li>
+<li value="39"><span class="t"><code>_summary</code> is 2 to 3 sentences on what the set does and why.</span></li>
+<li value="40"><span class="t">Then one or two sentences per file on intent, keyed by file name or path suffix.</span></li>
+<li value="41"><span class="t">Write why, not what.</span></li>
+<li value="42"><span class="t">Skip obvious files.</span></li>
 </ol>
 <h3>Step 4: render</h3>
 <ol>
-<li value="42"><span class="t">Run <code>python &lt;this skill dir&gt;/scripts/diffview.py &lt;work&gt;/session.diff --notes &lt;work&gt;/notes.json --title &quot;&lt;short change-set title&gt;&quot; -o &lt;work&gt;/session-diff.html</code>.</span></li>
-<li value="43"><span class="t">Add <code>--blueprints &lt;work&gt;/bp</code> when step 2 ran.</span></li>
-<li value="44"><span class="t">Add <code>--review &lt;report&gt;</code> to show smartreview&#x27;s findings as comments on their lines.</span></li>
+<li value="43"><span class="t">Run <code>python &lt;this skill dir&gt;/scripts/diffview.py &lt;work&gt;/session.diff --notes &lt;work&gt;/notes.json --title &quot;&lt;short change-set title&gt;&quot; -o &lt;work&gt;/session-diff.html</code>.</span></li>
+<li value="44"><span class="t">Add <code>--blueprints &lt;work&gt;/bp</code> when step 2 ran.</span></li>
+<li value="45"><span class="t">Add <code>--review &lt;report&gt;</code> to show smartreview&#x27;s findings as comments on their lines.</span></li>
+<li value="46"><span class="t">A finding on an asset cites <code>&lt;asset&gt; · &lt;graph&gt; · &lt;node&gt;</code> and shows on that asset with its graph and node.</span></li>
+<li value="47"><span class="t"><code>--evidence &lt;json&gt;</code>, with <code>--blueprints</code>, also writes every asset change with its graph, node object name, NodeGuid and title.</span></li>
 </ol>
 <h3>Step 5: report</h3>
 <ol>
-<li value="45"><span class="t">Report the output path and the totals the script prints, including assets not compared.</span></li>
-<li value="46"><span class="t">Do not open the file unless asked.</span></li>
+<li value="48"><span class="t">Report the output path and the totals the script prints, including assets not compared.</span></li>
+<li value="49"><span class="t">Do not open the file unless asked.</span></li>
 </ol>
 <h3>Agent-only mode</h3>
 <ol>
-<li value="47"><span class="t">Use it when the tree mixes agent edits with other changes, or when asked for one message&#x27;s work.</span></li>
-<li value="48"><span class="t">It rebuilds from the session record (the file before each edit plus the patch the tool applied), never from live files.</span></li>
-<li value="49"><span class="t">It finds the running session itself.</span></li>
-<li value="50"><span class="t">Run <code>python &lt;this skill dir&gt;/scripts/trail.py --messages 1 --out &lt;work&gt;/trail</code>.</span></li>
-<li value="51"><span class="t"><code>--messages N</code> means the last N human messages before the newest.</span></li>
-<li value="52"><span class="t"><code>--whole-session</code> takes all of them.</span></li>
-<li value="53"><span class="t">Each file shows once, as its final diff.</span></li>
-<li value="54"><span class="t">Render one page for the range, never one per prompt.</span></li>
-<li value="55"><span class="t">Add <code>--notes</code> and <code>--review</code> as in steps 3 and 4.</span></li>
-<li value="56"><span class="t">Exit 2 means partial: a shell command ran, evidence did not check out, or a file changed between two agent edits. Say so when reporting.</span></li>
-<li value="57"><span class="t">Scope flags, evidence and outputs are in <code>references/trail.md</code>.</span></li>
-<li value="58"><span class="t">When the report&#x27;s <code>assets</code> is above 0, an MCP tool (Aethyr) saved Unreal assets in the range. Their Blueprint diff is on the page, read from the files as in step 2.</span></li>
+<li value="50"><span class="t">Use it when the tree mixes agent edits with other changes, or when asked for one message&#x27;s work.</span></li>
+<li value="51"><span class="t">It rebuilds from the session record (the file before each edit plus the patch the tool applied), never from live files.</span></li>
+<li value="52"><span class="t">It finds the running session itself.</span></li>
+<li value="53"><span class="t">Run <code>python &lt;this skill dir&gt;/scripts/trail.py --messages 1 --out &lt;work&gt;/trail</code>.</span></li>
+<li value="54"><span class="t"><code>--messages N</code> means the last N human messages before the newest.</span></li>
+<li value="55"><span class="t"><code>--whole-session</code> takes all of them.</span></li>
+<li value="56"><span class="t">Each file shows once, as its final diff.</span></li>
+<li value="57"><span class="t">Render one page for the range, never one per prompt.</span></li>
+<li value="58"><span class="t">Add <code>--notes</code> and <code>--review</code> as in steps 3 and 4.</span></li>
+<li value="59"><span class="t">Exit 2 means partial: a shell command ran, evidence did not check out, or a file changed between two agent edits. Say so when reporting.</span></li>
+<li value="60"><span class="t">Scope flags, evidence and outputs are in <code>references/trail.md</code>.</span></li>
+<li value="61"><span class="t">When the report&#x27;s <code>assets</code> is above 0, an MCP tool (Aethyr) saved Unreal assets in the range. Their Blueprint diff is on the page, read from the files as in step 2.</span></li>
 </ol>
 <h3>Blueprint diff</h3>
 <ol>
-<li value="59"><span class="t">Nodes match by <code>NodeGuid</code>, so moves are not changes.</span></li>
-<li value="60"><span class="t">A pasted node (new <code>NodeGuid</code>, same settings) pairs with the one it replaced.</span></li>
-<li value="61"><span class="t">Wires compare as connections with reroute chains collapsed, so only a changed endpoint is a new wire.</span></li>
-<li value="62"><span class="t">Per graph it lists added and removed nodes, changed pin defaults and node properties, and added or removed wires as <code>Node.pin → Node.pin</code>.</span></li>
-<li value="63"><span class="t">An added or removed node, variable or subobject shows the values it carried.</span></li>
-<li value="64"><span class="t">Moves, new routes and pastes collapse to counts.</span></li>
-<li value="65"><span class="t">Above the graphs it lists variables (matched by <code>VarGuid</code>, so a rename reads as a rename), components and other subobjects, Blueprint settings, and class defaults.</span></li>
-<li value="66"><span class="t">Compiler-generated graphs are filtered out.</span></li>
-<li value="67"><span class="t">Each graph is drawn at saved node positions: added green, removed as a dashed red ghost, changed blue.</span></li>
-<li value="68"><span class="t">A moved node draws with a dotted grey outline, and hovering it shows where it was.</span></li>
-<li value="69"><span class="t">A wire that only took a new route draws dotted. Only a wire that carries a new or lost connection draws as added or removed.</span></li>
-<li value="70"><span class="t">Box sizes are estimates.</span></li>
-<li value="71"><span class="t">Big graphs open on the change.</span></li>
-<li value="72"><span class="t">Drag to pan, scroll to zoom.</span></li>
-<li value="73"><span class="t">Before and After show either side alone.</span></li>
+<li value="62"><span class="t">Nodes match by <code>NodeGuid</code>, so moves are not changes.</span></li>
+<li value="63"><span class="t">A pasted node (new <code>NodeGuid</code>, same settings) pairs with the one it replaced.</span></li>
+<li value="64"><span class="t">Wires compare as connections with reroute chains collapsed, so only a changed endpoint is a new wire.</span></li>
+<li value="65"><span class="t">Per graph it lists added and removed nodes, changed pin defaults and node properties, and added or removed wires as <code>Node.pin → Node.pin</code>.</span></li>
+<li value="66"><span class="t">An added or removed node, variable or subobject shows the values it carried.</span></li>
+<li value="67"><span class="t">Moves, new routes and pastes collapse to counts.</span></li>
+<li value="68"><span class="t">Above the graphs it lists variables (matched by <code>VarGuid</code>, so a rename reads as a rename), components and other subobjects, Blueprint settings, and class defaults.</span></li>
+<li value="69"><span class="t">Compiler-generated graphs are filtered out.</span></li>
+<li value="70"><span class="t">Each graph is drawn at saved node positions: added green, removed as a dashed red ghost, changed blue.</span></li>
+<li value="71"><span class="t">A moved node draws with a dotted grey outline, and hovering it shows where it was.</span></li>
+<li value="72"><span class="t">A wire that only took a new route draws dotted. Only a wire that carries a new or lost connection draws as added or removed.</span></li>
+<li value="73"><span class="t">Box sizes are estimates.</span></li>
+<li value="74"><span class="t">Big graphs open on the change.</span></li>
+<li value="75"><span class="t">Drag to pan, scroll to zoom.</span></li>
+<li value="76"><span class="t">Before and After show either side alone.</span></li>
 </ol>
 <h3>Page keys</h3>
 <ol>
-<li value="74"><span class="t"><code>j</code> and <code>k</code> move between files, and <code>n</code> and <code>p</code> move between review comments.</span></li>
-<li value="75"><span class="t"><code>v</code> toggles split and unified.</span></li>
-<li value="76"><span class="t"><code>b</code>, <code>f</code>, or the chevron hides the file list.</span></li>
-<li value="77"><span class="t"><code>e</code> and <code>c</code> expand or collapse every file.</span></li>
-<li value="78"><span class="t"><code>a</code> expands every run of omitted lines.</span></li>
-<li value="79"><span class="t">Expanding needs whole files. Trail mode has them, and <code>diffview.py --git-context &lt;repo&gt;</code> reads them from git.</span></li>
-<li value="80"><span class="t">The theme defaults to dark.</span></li>
-<li value="81"><span class="t">Each choice persists per browser.</span></li>
+<li value="77"><span class="t"><code>j</code> and <code>k</code> move between files, and <code>n</code> and <code>p</code> move between review comments.</span></li>
+<li value="78"><span class="t"><code>v</code> toggles split and unified.</span></li>
+<li value="79"><span class="t"><code>b</code>, <code>f</code>, or the chevron hides the file list.</span></li>
+<li value="80"><span class="t"><code>e</code> and <code>c</code> expand or collapse every file.</span></li>
+<li value="81"><span class="t"><code>a</code> expands every run of omitted lines.</span></li>
+<li value="82"><span class="t">Expanding needs whole files. Trail mode has them, and <code>diffview.py --git-context &lt;repo&gt;</code> reads them from git.</span></li>
+<li value="83"><span class="t">The theme defaults to dark.</span></li>
+<li value="84"><span class="t">Each choice persists per browser.</span></li>
 </ol>
 <h3>Family fit</h3>
 <ol>
-<li value="82"><span class="t">smartdiff is an optional companion seat like <code>smartreview</code>, outside the tiering loop.</span></li>
-<li value="83"><span class="t">It pairs with <code>smartreview</code> (render, then review) and <code>smartwiki</code> (non-engineer audience).</span></li>
-<li value="84"><span class="t">Tiering follows <code>smartroute</code>: inline when the change set fits one context.</span></li>
-<li value="85"><span class="t">Capture, export and render are scripts, so they are free.</span></li>
-<li value="86"><span class="t">The notes are the judgment step. They fit Mid, or the seat that wrote the change.</span></li>
-<li value="87"><span class="t">The changelog is <code>docs/changelogs/smartdiff.md</code>, in the source repo only.</span></li>
+<li value="85"><span class="t">smartdiff is an optional companion seat like <code>smartreview</code>, outside the tiering loop.</span></li>
+<li value="86"><span class="t">It pairs with <code>smartreview</code> (render, then review) and <code>smartwiki</code> (non-engineer audience).</span></li>
+<li value="87"><span class="t">Tiering follows <code>smartroute</code>: inline when the change set fits one context.</span></li>
+<li value="88"><span class="t">Capture, export and render are scripts, so they are free.</span></li>
+<li value="89"><span class="t">The notes are the judgment step. They fit Mid, or the seat that wrote the change.</span></li>
+<li value="90"><span class="t">The changelog is <code>docs/changelogs/smartdiff.md</code>, in the source repo only.</span></li>
 </ol>
 <h3>trail.md</h3>
 <ol>
-<li value="88"><span class="t">trail.py exports only the agent&#x27;s edits from the session record.</span></li>
-<li value="89"><span class="t">It never reads live files, so a change before the agent&#x27;s first edit to a file, or after its last, cannot leak in.</span></li>
-<li value="90"><span class="t">A change between two agent edits can, and the run names it.</span></li>
-<li value="91"><span class="t">The boundary is the newest human message, usually the export request.</span></li>
-<li value="92"><span class="t">The count is in human messages. Tool results, subagent prompts and harness reminders do not count.</span></li>
-<li value="93"><span class="t">The flag table has 5 rows.</span></li>
-<li value="94"><span class="t">With no <code>--session</code>, it reads the session running it.</span></li>
-<li value="95"><span class="t">On Copilot CLI the folder is <code>~/.copilot/session-state/&lt;id&gt;</code>, named by <code>COPILOT_AGENT_SESSION_ID</code>.</span></li>
-<li value="96"><span class="t">On Claude Code the transcript is named by <code>CLAUDE_CODE_SESSION_ID</code> under <code>~/.claude/projects/</code>, or under <code>CLAUDE_CONFIG_DIR</code> when set.</span></li>
-<li value="97"><span class="t">Subagent transcripts beside it are read too, counting toward the message that started them.</span></li>
-<li value="98"><span class="t">When one harness starts inside the other, both ids are inherited, and the most recently written transcript wins, since the parent waits on a tool call.</span></li>
-<li value="99"><span class="t"><code>--session &lt;folder or .jsonl&gt;</code> reads any other session.</span></li>
-<li value="100"><span class="t">Evidence is the file before the edit plus the recorded patch.</span></li>
-<li value="101"><span class="t">Every removed and context line is checked against the before-image. A mismatch is refused, never guessed.</span></li>
-<li value="102"><span class="t">On Copilot, before-images come from <code>rewind-file-snapshots</code>, hash-checked.</span></li>
-<li value="103"><span class="t">On Copilot, patches come from <code>apply_patch</code>, <code>edit</code> and <code>create</code> results. Which tool depends on the model.</span></li>
-<li value="104"><span class="t">On Claude Code, before-images come from the Edit or Write result&#x27;s <code>originalFile</code>, then the previous edit in the chain, then <code>file-history</code> backups.</span></li>
-<li value="105"><span class="t">On Claude Code, patches come from <code>structuredPatch</code>.</span></li>
-<li value="106"><span class="t">On Claude Code, Unreal assets an MCP tool saved come from <code>saved_packages</code> in its result, with the SHA-1 and blob path of each side.</span></li>
-<li value="107"><span class="t">Both sides are copied from those blobs into <code>&lt;output&gt;/bp</code>, each checked against its hash first. A blob that&#x27;s missing (pruned after 7 days) or doesn&#x27;t match is refused.</span></li>
-<li value="108"><span class="t">For assets the range rule is the same: the first save&#x27;s before-image against the last save&#x27;s after-image.</span></li>
-<li value="109"><span class="t">Each file is one comparison for the whole range, from before the first agent edit to after the last.</span></li>
-<li value="110"><span class="t">The page shows where the work ended up, never one diff per prompt.</span></li>
-<li value="111"><span class="t">A file that ends where it started is dropped.</span></li>
-<li value="112"><span class="t">A partial export exits 2 with a warning per gap.</span></li>
-<li value="113"><span class="t">Gaps are: a shell command ran, a patch mismatch or missing before-image, a tool edited files with no supported evidence, the person changed the proposed edit before accepting, the file changed between two agent edits, an asset&#x27;s blob is missing or fails its hash, or an asset was saved between two agent saves.</span></li>
-<li value="114"><span class="t">The page shows what was proved, and it marks each file that changed between two agent edits. Treat the rest as unreviewed.</span></li>
-<li value="115"><span class="t">Exit 1 means no export, with the cause on stderr.</span></li>
-<li value="116"><span class="t">Output is one timestamped folder under <code>--out</code>.</span></li>
-<li value="117"><span class="t">The default <code>--out</code> is <code>Saved/smartdiff/</code> in an Unreal project, and the system temp elsewhere.</span></li>
-<li value="118"><span class="t">Per change it writes <code>&lt;name&gt;-before.&lt;ext&gt;</code> and <code>&lt;name&gt;-after.&lt;ext&gt;</code>.</span></li>
-<li value="119"><span class="t">It also writes <code>agent-only.diff</code>, <code>comparisons.json</code> with warnings, <code>prompts.md</code>, and <code>transcript.md</code> (private reasoning left out).</span></li>
-<li value="120"><span class="t"><code>index.html</code> is the same page <code>diffview.py</code> writes.</span></li>
-<li value="121"><span class="t"><code>bp/</code> holds <code>manifest.json</code>, both sides of each asset an MCP tool saved, and what <code>bp_read.py</code> read from them.</span></li>
-<li value="122"><span class="t">That puts the Blueprint diff on the page with no editor. A revision it can&#x27;t read is a warning, and the run exits 2. <code>--reader editor --export-assets</code> runs the headless editor export instead (Windows, 30 to 90 seconds).</span></li>
-<li value="123"><span class="t"><code>--project</code> names the <code>.uproject</code> when it can&#x27;t be found from the files, and <code>--editor</code> names <code>UnrealEditor-Cmd.exe</code>. Levels are listed but not read.</span></li>
-<li value="124"><span class="t">The page lists source files only. <code>--all-files</code> adds docs and data.</span></li>
-<li value="125"><span class="t"><code>--notes</code> takes the same JSON as the main procedure.</span></li>
-<li value="126"><span class="t"><code>--review</code> takes the same smartreview report, shown as comments on their lines.</span></li>
-<li value="127"><span class="t"><code>--no-open</code> skips the browser, and <code>--no-html</code> skips the page.</span></li>
+<li value="91"><span class="t">trail.py exports only the agent&#x27;s edits from the session record.</span></li>
+<li value="92"><span class="t">It never reads live files, so a change before the agent&#x27;s first edit to a file, or after its last, cannot leak in.</span></li>
+<li value="93"><span class="t">A change between two agent edits can, and the run names it.</span></li>
+<li value="94"><span class="t">The boundary is the newest human message, usually the export request.</span></li>
+<li value="95"><span class="t">The count is in human messages. Tool results, subagent prompts and harness reminders do not count.</span></li>
+<li value="96"><span class="t">The flag table has 5 rows.</span></li>
+<li value="97"><span class="t">With no <code>--session</code>, it reads the session running it.</span></li>
+<li value="98"><span class="t">On Copilot CLI the folder is <code>~/.copilot/session-state/&lt;id&gt;</code>, named by <code>COPILOT_AGENT_SESSION_ID</code>.</span></li>
+<li value="99"><span class="t">On Claude Code the transcript is named by <code>CLAUDE_CODE_SESSION_ID</code> under <code>~/.claude/projects/</code>, or under <code>CLAUDE_CONFIG_DIR</code> when set.</span></li>
+<li value="100"><span class="t">Subagent transcripts beside it are read too, counting toward the message that started them.</span></li>
+<li value="101"><span class="t">When one harness starts inside the other, both ids are inherited, and the most recently written transcript wins, since the parent waits on a tool call.</span></li>
+<li value="102"><span class="t"><code>--session &lt;folder or .jsonl&gt;</code> reads any other session.</span></li>
+<li value="103"><span class="t">Evidence is the file before the edit plus the recorded patch.</span></li>
+<li value="104"><span class="t">Every removed and context line is checked against the before-image. A mismatch is refused, never guessed.</span></li>
+<li value="105"><span class="t">On Copilot, before-images come from <code>rewind-file-snapshots</code>, hash-checked.</span></li>
+<li value="106"><span class="t">On Copilot, patches come from <code>apply_patch</code>, <code>edit</code> and <code>create</code> results. Which tool depends on the model.</span></li>
+<li value="107"><span class="t">On Claude Code, before-images come from the Edit or Write result&#x27;s <code>originalFile</code>, then the previous edit in the chain, then <code>file-history</code> backups.</span></li>
+<li value="108"><span class="t">On Claude Code, patches come from <code>structuredPatch</code>.</span></li>
+<li value="109"><span class="t">On Claude Code, Unreal assets an MCP tool saved come from <code>saved_packages</code> in its result, with the SHA-1 and blob path of each side.</span></li>
+<li value="110"><span class="t">Both sides are copied from those blobs into <code>&lt;output&gt;/bp</code>, each checked against its hash first. A blob that&#x27;s missing (pruned after 7 days) or doesn&#x27;t match is refused.</span></li>
+<li value="111"><span class="t">For assets the range rule is the same: the first save&#x27;s before-image against the last save&#x27;s after-image.</span></li>
+<li value="112"><span class="t">Each file is one comparison for the whole range, from before the first agent edit to after the last.</span></li>
+<li value="113"><span class="t">The page shows where the work ended up, never one diff per prompt.</span></li>
+<li value="114"><span class="t">A file that ends where it started is dropped.</span></li>
+<li value="115"><span class="t">A partial export exits 2 with a warning per gap.</span></li>
+<li value="116"><span class="t">Gaps are: a shell command ran, a patch mismatch or missing before-image, a tool edited files with no supported evidence, the person changed the proposed edit before accepting, the file changed between two agent edits, an asset&#x27;s blob is missing or fails its hash, or an asset was saved between two agent saves.</span></li>
+<li value="117"><span class="t">The page shows what was proved, and it marks each file that changed between two agent edits. Treat the rest as unreviewed.</span></li>
+<li value="118"><span class="t">Exit 1 means no export, with the cause on stderr.</span></li>
+<li value="119"><span class="t">Output is one timestamped folder under <code>--out</code>.</span></li>
+<li value="120"><span class="t">The default <code>--out</code> is <code>Saved/smartdiff/</code> in an Unreal project, and the system temp elsewhere.</span></li>
+<li value="121"><span class="t">Per change it writes <code>&lt;name&gt;-before.&lt;ext&gt;</code> and <code>&lt;name&gt;-after.&lt;ext&gt;</code>.</span></li>
+<li value="122"><span class="t">It also writes <code>agent-only.diff</code>, <code>comparisons.json</code> with warnings, <code>prompts.md</code>, and <code>transcript.md</code> (private reasoning left out).</span></li>
+<li value="123"><span class="t"><code>index.html</code> is the same page <code>diffview.py</code> writes.</span></li>
+<li value="124"><span class="t"><code>bp/</code> holds <code>manifest.json</code>, both sides of each asset an MCP tool saved, and what <code>bp_read.py</code> read from them.</span></li>
+<li value="125"><span class="t">That puts the Blueprint diff on the page with no editor. A revision it can&#x27;t read is a warning, and the run exits 2. <code>--reader editor --export-assets</code> runs the headless editor export instead (Windows, 30 to 90 seconds).</span></li>
+<li value="126"><span class="t"><code>--project</code> names the <code>.uproject</code> when it can&#x27;t be found from the files, and <code>--editor</code> names <code>UnrealEditor-Cmd.exe</code>. Levels are listed but not read.</span></li>
+<li value="127"><span class="t">The page lists source files only. <code>--all-files</code> adds docs and data.</span></li>
+<li value="128"><span class="t"><code>--notes</code> takes the same JSON as the main procedure.</span></li>
+<li value="129"><span class="t"><code>--review</code> takes the same smartreview report, shown as comments on their lines.</span></li>
+<li value="130"><span class="t"><code>--no-open</code> skips the browser, and <code>--no-html</code> skips the page.</span></li>
 </ol>
 </section>
 <section id="smartdiagram" class="skill">
