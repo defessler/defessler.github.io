@@ -2778,7 +2778,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <li value="139"><span class="t">Functions come from patterns, not a compiler. A caller is a text match or a name-table match, a lead to read.</span></li>
 <li value="140"><span class="t">A declaration and a comment aren&#x27;t callers. The engine&#x27;s own hooks (BeginPlay, Tick) get no caller list.</span></li>
 <li value="141"><span class="t">For a Blueprint, it lists each removed or renamed name and what still names it, in C++ and in other assets.</span></li>
-<li value="142"><span class="t">It runs only p4 and git verbs that read, refuses any other before it starts, and writes only under <code>--out</code>, which can&#x27;t be inside the project.</span></li>
+<li value="142"><span class="t">It runs only p4 and git verbs that read, refuses any other of its own before it starts, and writes only under <code>--out</code>, which can&#x27;t be inside the project. For a Blueprint, bp_prepare.py adds <code>p4 print -o</code> into <code>--out</code> and <code>git lfs smudge</code>, which can fill the repo&#x27;s LFS cache.</span></li>
 <li value="143"><span class="t">Exit 0 is a complete pack, 2 a pack with the gaps it lists, 3 no pack.</span></li>
 </ol>
 </section>
