@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.178.0 &middot; Updated 2026-11-25 &middot; <span class="fresh" data-checked="2026-11-17" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-11-17</span></span>
+<span class="stamp">v4.179.0 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-03-the-verifier-seat-runs-code-reviews-through-smartreview-v41650">2026-11-03 · The verifier seat runs code reviews through smartreview (v4.165.0)</a></li>
 <li><a href="#2026-11-04-copilot-sessions-run-on-luna-and-probes-5-and-6-run-on-copilot-v41660">2026-11-04 · Copilot sessions run on Luna, and Probes 5 and 6 run on Copilot (v4.166.0)</a></li>
 <li><a href="#2026-11-04-the-skills-get-shorter-and-the-caps-come-down-to-hold-it-v41670">2026-11-04 · The skills get shorter, and the caps come down to hold it (v4.167.0)</a></li>
 <li><a href="#2026-11-11-smartdiffs-summary-and-notes-use-the-full-width-v41680">2026-11-11 · smartdiff's summary and notes use the full width (v4.168.0)</a></li>
@@ -702,37 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-11-19-smartdiff-reads-more-than-blueprints-and-a-move-no-longer-looks-like-a-new-wire-v41760">2026-11-19 · smartdiff reads more than Blueprints, and a move no longer looks like a new wire (v4.176.0)</a></li>
 <li><a href="#2026-11-21-smartdiffs-trail-mode-shows-the-unreal-assets-an-agent-changed-through-aethyr-v41770">2026-11-21 · smartdiff's trail mode shows the Unreal assets an agent changed through Aethyr (v4.177.0)</a></li>
 <li><a href="#2026-11-25-smartdiff-reads-blueprints-from-their-files-with-no-editor-v41780">2026-11-25 · smartdiff reads Blueprints from their files, with no editor (v4.178.0)</a></li>
+<li><a href="#2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-03-the-verifier-seat-runs-code-reviews-through-smartreview-v41650">2026-11-03 · The verifier seat runs code reviews through smartreview (v4.165.0)</h2>
-<p>The author asked for the verifier to load <code>smartreview</code>. A review run in
-the session that wrote the code shares that code's blind spots, so
-reviews now go to the seat that already sits apart from the author.</p>
-<p><strong>One seat, two jobs.</strong> <code>smartplan-verifier</code> on Claude Code and Copilot
-CLI now has a review mode. Asked to review a change, a changelist or a
-fileset rather than verify a leaf, it loads <code>smartreview</code> and follows
-its Protocol and Report instead of check.md's verdict templates. It
-resolves the skill the same way it resolves check.md. It has no edit
-tools, so every fix is <code>proposed</code>. With no <code>smartreview</code> installed it
-reports BLOCKED rather than review from memory. No new seat, no new
-description in the standing load and no new Copilot profile.</p>
-<p><strong>Not on Luna.</strong> <code>smartplan-verifier-cheap</code> refuses a review outright,
-since a review is judgment from top to bottom and that seat is
-Mechanical. It names <code>@smartplan-verifier</code> as the Unblock, and unlike
-its other refusals this one never gives way.</p>
-<p><code>smartreview/SKILL.md</code> gains a short "Review away from the author"
-paragraph that points at the seat.</p>
-<p><strong>A live check.</strong> Probe 6 in <code>docs/selftest.md</code> asks the verifier seat
-for a review. A headless Claude Code run as <code>smartplan-verifier</code> on
-Opus 5.5 reviewed the vanilla ProjectilePool fixture. It came back in
-smartreview's Report shape with a <code>Standards:</code> line, BREAKING, PRACTICE
-and CONVENTION, and 23 proposed fixes, none applied, with the tree left
-clean. That run tested the seat's instructions, not a dispatch from
-another session.</p>
 <h2 id="2026-11-04-copilot-sessions-run-on-luna-and-probes-5-and-6-run-on-copilot-v41660">2026-11-04 · Copilot sessions run on Luna, and Probes 5 and 6 run on Copilot (v4.166.0)</h2>
 <p><strong>Luna is the Copilot session to run.</strong> T48 and T49 tried pricier
 Copilot sessions with smartplan loaded on a coding task. On CLI 1.0.105
@@ -1110,9 +1085,41 @@ pin field for pin field, and runs in oracle stage (k). A sweep over 501
 assets on this machine read every Blueprint, material and graph asset
 with no failures. <code>diffview.py</code> now keeps Control Rig wires, whose node
 names have spaces. The turret demo is re-rendered for that change.</p>
+<h2 id="2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</h2>
+<p>The author asked for a refresh of all the data, the skills and the
+site, then a release.</p>
+<p><strong>The Copilot seats move up a version.</strong> GitHub made GPT-6.2 Sol and
+GPT-6.2 Astra GA on Copilot on 2026-11-17, later that day than the last
+sweep looked. Under the newest-version rule GPT-6.2 Sol now leads the
+planner and Mid seats, <code>[gpt-6.2-sol, gpt-6.1-sol, gpt-6-sol]</code>, and
+GPT-6.2 Astra leads the Reserve, <code>[gpt-6.2-astra, gpt-6-astra,
+claude-opus-5.5]</code>. A live probe on CLI 1.0.120 served <code>gpt-6.2-sol</code>.
+Astra is unprobed, which is a TODO, and neither is trialed in its seat.
+<code>check.md</code> and <code>cpp-gamedev-check.md</code> name the newest Sol as the
+cross-family judge, and <code>routing.md</code>'s Mid row says the newest Sol
+rather than a version. The pin comments on the Luna seats say
+<code>copilot help config</code> names their slugs, which it does from 1.0.120.</p>
+<p><strong>Data.</strong> A delta sweep re-read all seven areas, with an Opus refuter
+on every claimed change. Gemini 4 Neon is a new registry row, GA on the
+Gemini API and Copilot at 3 / 15 and not a seat. Gemini 4 Argon and
+Carbon bill 4 / 20 since their promo ended, and Google routes Argon to
+Carbon from 2026-12-15. Opus 4.8 fast mode is gone from the API and
+Copilot, and Claude Code's <code>/fast</code> covers Fable 5.2 at $16/$80. Opus 4.5
+retires 2027-01-22 and Sonnet 4.5 retired on the API, so the caching
+floors drop it. OpenAI bills GPT-5.6 Sol 5 / 30 while Copilot keeps
+4 / 20. Claude Code 2.1.332 moved the Foundry and Google Cloud aliases
+to 5.5, and the subagent fixes in 2.1.327, 2.1.330 and 2.1.333 join
+<code>claude-code.md</code>'s list. Microsoft's availability page lists 21 models,
+and declarative-agent skills are no longer marked preview. AA moved to
+v5.0.2 and vals.ai's board to 72 models. Note:
+research/2026-12-03-sweep.md.</p>
+<p><strong>Site.</strong> Both model guides, the budget page, Model Classes and the
+quick picks carry the new rows and prices. The quick picks add GPT-6.2
+Sol, GPT-6.2 Astra and Gemini 4 Neon with no score, since the frozen
+index never measured them. The rulebook is re-rendered.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-11-26 10:24 PM PST / 1:24 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 11:10 AM PST / 2:10 PM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the

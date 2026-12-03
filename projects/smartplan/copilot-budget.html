@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.178.0 &middot; Updated 2026-11-11 &middot; <span class="fresh" data-checked="2026-11-17" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-11-17</span></span>
+<span class="stamp">v4.179.0 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -682,7 +682,7 @@ footer p { margin: 0; }
 </header>
 <main>
 <h1 id="copilot-on-a-budget-getting-the-most-from-a-low-credit-allowance">Copilot on a Budget: Getting the Most from a Low Credit Allowance</h1>
-<p class="fresh-note">Prices, models and scores on this page were last checked against vendor sources on <span class="date">2026-11-17</span>. <span class="fresh" data-checked="2026-11-17" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-11-17</span></p>
+<p class="fresh-note">Prices, models and scores on this page were last checked against vendor sources on <span class="date">2026-12-03</span>. <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></p>
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
@@ -712,10 +712,10 @@ whatever your billing date. Four things drive the bill:</p>
   Haiku 4.5 is half that. GPT-6 Luna, GA on every paid plan since
   2026-09-22, is the cheapest Copilot-dispatchable model on every axis at
   $0.10/$0.50. Haiku 5.5 (GA 2026-10-07) matches that on prompts to 100K
-  tokens and scores far higher. Stable CLI 1.0.94 and later list it. It backs Luna on the Cheap implementer seat (T46). GPT-5.6 Luna is $0.20/$1.20. GPT-5 mini left Copilot on 2026-10-19. Pro+ and up add GPT-6 Sol and GPT-6.1 Sol at Sonnet's
-  price and Opus 5.5 at $4/$20. Opus 5 and Opus 4.8 are $5/$25. Fable 5 (legacy since
-  2026-09-07), Fable 5.1, Opus 4.8 fast mode, and GPT-6 Astra's lower tier
-  are $10/$50. Fable 5.2 (GA 2026-11-09) is $8/$40. Anthropic removes Opus 4.8 fast mode on 2026-11-30. Requests then error rather than fall back. Astra tops out at $20/$75 past 272K tokens.</li>
+  tokens and scores far higher. Stable CLI 1.0.94 and later list it. It backs Luna on the Cheap implementer seat (T46). GPT-5.6 Luna is $0.20/$1.20. GPT-5 mini left Copilot on 2026-10-19. Pro+ and up add GPT-6 Sol, GPT-6.1 Sol and GPT-6.2 Sol at Sonnet's
+  price and Opus 5.5 at $4/$20. Opus 4.8 is $5/$25 for annual subscribers. Fable 5 (legacy since
+  2026-09-07), Fable 5.1 and GPT-6 Astra's lower tier
+  are $10/$50. Fable 5.2 (GA 2026-11-09) and GPT-6.2 Astra (GA 2026-11-17) are $8/$40. Copilot retired Opus 4.8 fast mode on 2026-11-30. GPT-6 Astra tops out at $20/$75 past 272K tokens.</li>
 <li>How much context - the trap. The whole context is re-read every turn at
   the cache-read rate (~$0.2/M on Sonnet). A big one is paid <em>per turn</em>.</li>
 <li>How many turns - each extra round re-bills that context.</li>
@@ -743,8 +743,9 @@ avoid the accidents below.</p>
      scores it 29.5 against GPT-5.6 Luna's 25.0 and Sonnet 5's 28.1, at
      about $0.02 a task against Sonnet 5's $1.00. We haven't trialed it
      yet. A Pro+ probe served it on CLI 1.0.83.</li>
-<li>When a fix fails twice, move up to the Mid seat: GPT-6.1 Sol on Pro+
-     and up (CLI 1.0.90 or later), Sonnet 5.5 otherwise. Sonnet 5.5 shipped
+<li>When a fix fails twice, move up to the Mid seat: GPT-6.2 Sol on Pro+
+     and up (GPT-6.1 Sol where a build doesn't serve it), Sonnet 5.5
+     otherwise. Sonnet 5.5 shipped
      on 2026-09-28 at Sonnet 5's price. AA scores it 40.7 at medium, for
      about $0.59 a task.</li>
 <li>One older cheap model is worth an A/B trial while it lasts. GPT-5
@@ -754,7 +755,7 @@ avoid the accidents below.</p>
      single hardest decision.</li>
 <li><strong>Turn on Auto for a <a href="https://docs.github.com/en/copilot/concepts/models/auto-model-selection">discount on paid plans</a>.</strong>
    In the CLI, VS Code and the app, Auto now shows as Copilot Fusion: 30% off
-   model costs on paid plans through 2026-11-30 (Fusion Standard on Pro, High
+   model costs on paid plans through 2026-12-31 (Fusion Standard on Pro, High
    and Max on Pro+ and up). The 10% Auto discount now applies in Chat and
    cloud agent only.
    Auto picks a model per request by task complexity. Since 2026-09-14
@@ -792,9 +793,11 @@ avoid the accidents below.</p>
 </ol>
 <h2 id="budget-killers-the-anti-patterns">Budget Killers (the Anti-Patterns)</h2>
 <p>Skip any lever above and it costs you. Auto adds one more trap. On Pro+
-and up it can send a hard prompt to Opus 5.5, Opus 5, Opus 4.8, or
-GPT-6 Astra. All of them are priced well above the session model. GPT-6 Sol and GPT-6
-Luna joined Auto's pool too (read 2026-10-20).
+and up it can send a hard prompt to Opus 5.5, GPT-6 Astra or GPT-6.2
+Astra. All of them are priced well above the session model. Opus 5 and
+Opus 4.8 left the pool on 2026-11-16. GPT-6 Sol and GPT-6
+Luna joined Auto's pool on the 2026-10-20 read, and GPT-6.2 Sol on
+2026-11-17.
 Stable CLI 1.0.89 (2026-09-28) lists GPT-6 Sol and GPT-6 Luna in its
 model picker and names <code>claude-opus-5.5</code>. Prereleases 1.0.89-1 and 1.0.89-0
 carried them first. Stable 1.0.90 (2026-09-30) adds GPT-6.1 Sol and also
@@ -834,7 +837,7 @@ as standard too. Nothing here needs re-costing.</p>
 </ul>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-11-26 10:24 PM PST / 1:24 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 11:10 AM PST / 2:10 PM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
