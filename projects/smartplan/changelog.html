@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.180.2 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.0 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-11-smartdiff-reads-a-shelved-changelist-names-every-file-and-shows-added-values-v41690">2026-11-11 · smartdiff reads a shelved changelist, names every file, and shows added values (v4.169.0)</a></li>
 <li><a href="#2026-11-11-fable-52-and-gemini-4-carbon-land-in-the-registry-and-the-data-is-eight-days-fresher-v41700">2026-11-11 · Fable 5.2 and Gemini 4 Carbon land in the registry, and the data is eight days fresher (v4.170.0)</a></li>
 <li><a href="#2026-11-11-the-newest-version-of-a-line-always-holds-its-seats-v41710">2026-11-11 · The newest version of a line always holds its seats (v4.171.0)</a></li>
 <li><a href="#2026-11-11-the-last-research-area-is-read-so-every-pages-date-is-current-v41720">2026-11-11 · The last research area is read, so every page's date is current (v4.172.0)</a></li>
@@ -702,45 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</a></li>
 <li><a href="#2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</a></li>
 <li><a href="#2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</a></li>
+<li><a href="#2026-12-04-smartdiff-bug-hunted-end-to-end-v41810">2026-12-04 · smartdiff, bug-hunted end to end (v4.181.0)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-11-smartdiff-reads-a-shelved-changelist-names-every-file-and-shows-added-values-v41690">2026-11-11 · smartdiff reads a shelved changelist, names every file, and shows added values (v4.169.0)</h2>
-<p>Three fixes from one field report: a Copilot session that rendered a
-shelved Perforce changelist and had to work around the skill to do it.</p>
-<p><strong>A shelved changelist works.</strong> <code>bp_prepare.py --p4 -c &lt;CL&gt;</code> only asked
-<code>p4 opened</code>, and a shelf has nothing opened, so it prepared zero
-Blueprints. It now reads the shelf with <code>p4 describe -S</code>. The old side
-is the revision each file was shelved against. The new side is the
-shelved file, <code>&lt;depotFile&gt;@=&lt;CL&gt;</code>, which isn't in the workspace, so
-<code>bp_export.py</code> stages it the way it already staged the old revision.
-<code>--shelved</code> asks for this outright. A <code>-c</code> changelist with nothing
-opened gets it unasked. SKILL.md's step 1 gains the matching capture,
-<code>p4 describe -S -du5 &lt;CL&gt;</code>.</p>
-<p><strong>No more "(unnamed)" files.</strong> <code>p4 describe -du</code> names a file only in
-its <code>==== //depot/path#rev (type) ====</code> line, with no <code>---</code> and <code>+++</code>
-lines after it. <code>diffview.py</code> read that header in <code>p4 diff</code>'s shape
-alone, so a text file from a shelf, a <code>.ini</code> in the report, came out
-unnamed. Both shapes are read now, and a binary type marks the file
-binary.</p>
-<p><strong>Added and removed items show their values.</strong> An added node lists the
-pin values it was given, an added variable its default, an added
-component or other subobject its properties (eight, then a count), and
-a pin added to an existing node its value. Removed ones show what they
-carried. Before this only a changed value was printed.</p>
-<p><strong>SKILL.md says not to text-diff the T3D exports.</strong> The session did,
-and got megabytes of serialized path noise. <code>--blueprints</code> is the
-reader. The file's gate (i) cap goes from 5.75KB to 6.0KB for these
-lines.</p>
-<p><strong>Tested against a stand-in, not a server.</strong> This box has no Perforce.
-A new self-test, <code>smartdiff-prepare-selftest.py</code> in oracle stage (k),
-plants a fake <code>p4</code> and checks which revisions <code>bp_prepare.py</code> asks for.
-The staged load of a shelved revision in the editor isn't exercised
-here. The turret demo is re-rendered for gate (aa). The videos aren't,
-as in v4.168.0.</p>
 <h2 id="2026-11-11-fable-52-and-gemini-4-carbon-land-in-the-registry-and-the-data-is-eight-days-fresher-v41700">2026-11-11 · Fable 5.2 and Gemini 4 Carbon land in the registry, and the data is eight days fresher (v4.170.0)</h2>
 <p>A delta sweep, asked as "refresh the data and then cut a release". Four
 Sonnet readers went to primary sources for what moved since 2026-11-03,
@@ -1144,9 +1111,55 @@ starts the editor, since the export clears that project's
 <p><strong>Still open.</strong> Checking <code>bp_read.py</code>'s wires against an editor export
 needs a wired Blueprint authored in UE 5.8. The live Aethyr run waits
 on a gate token or the author's go-ahead to run it on the host.</p>
+<h2 id="2026-12-04-smartdiff-bug-hunted-end-to-end-v41810">2026-12-04 · smartdiff, bug-hunted end to end (v4.181.0)</h2>
+<p>The author asked for smartdiff to work properly, then for a release. Three
+Opus verifiers hunted the renderer, trail mode and the asset readers in
+parallel, each confirming every finding with a probe. They found 14 major
+and 17 minor defects. All are fixed here, each with a self-test check that
+fails on v4.180.2.</p>
+<p><strong>Trail mode attributes Epic-style C++ correctly.</strong> Claude Code's
+<code>structuredPatch</code> writes a leading tab as two spaces. Replaying it refused
+303 real Edits across 75 sessions, and where it didn't refuse it exported
+spaces where the file has tabs. Each Edit now replays from its recorded
+old and new strings, the way the tool applied it, with the patch as the
+fallback. An edit with no <code>originalFile</code> starts from the newer of the
+agent's own last edit and the file-history backup, so an older backup no
+longer hides an earlier agent edit. Settings commands like <code>/model</code> and
+the person's own <code>!</code> commands aren't counted as messages, so
+<code>--messages 1</code> no longer selects one and exports nothing. A failed shell
+command still marks the range partial. An MCP tool that says it writes a
+file, with no record of what it changed, is named. <code>--out .</code> no longer
+hides every edit. A subagent result repeated by a resume counts once.</p>
+<p><strong>The renderer shows what changed, not what looks the same.</strong> A <code>diff -r</code>
+binary line no longer hides the text file before it. Mode changes,
+copies, quoted renames and <code>--no-prefix</code> names show. A change of only the
+line ending, the final newline or tabs is labeled. Added and deleted
+files from <code>diff -ruN</code> and <code>p4 describe</code> read as added and deleted. In a
+Blueprint, a variable's metadata, a map's value type, a hard to soft
+reference and a parameter's type are reported, and two values that
+shorten to one name show where they differ. Wires between same-titled
+nodes name the node. One side with no class defaults export isn't read
+as every default added.</p>
+<p><strong>The asset readers hold their limits.</strong> <code>bp_read.py</code> charged only text
+to its memory budget, so a crafted file of a million one-byte items took
+325 times its size. Every value now pays for its Python objects too. An
+emptied array is written, Transform text reads, and three old UE4 engine
+assets that used to fail now read. The headless editor command keeps a
+manifest path with a space whole, which "Unreal Projects" folders need.</p>
+<p><strong>Four review findings from v4.180.2</strong> are fixed too: a tool-named blob
+path is checked on its text before anything opens it, so a UNC path makes
+no network connection, odd blob and file values are warnings, and a
+timed-out editor is stopped with everything it started.</p>
+<p><strong>No console windows.</strong> git, p4 and the editor start with
+<code>CREATE_NO_WINDOW</code>, in smartreview's <code>ue_context.py</code> as well.</p>
+<p><strong>Checked end to end.</strong> SKILL.md's procedure ran as written on a scratch
+project with a real Blueprint revision pair. A sweep over 5,265 engine
+and host assets shows no crashes and no new failures, and the three old
+UE4 assets now read. The turret demo, the rulebook and video 07 are
+re-rendered.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 11:29 PM PST / 2:29 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:12 AM PST / 5:12 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the

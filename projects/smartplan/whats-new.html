@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.180.2 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.0 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,6 +688,7 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
+<li><a href="#since-2026-12-04-v41810">Since 2026-12-04 (v4.181.0)</a></li>
 <li><a href="#since-2026-12-03-v41802">Since 2026-12-03 (v4.180.2)</a></li>
 <li><a href="#since-2026-12-03-v41801">Since 2026-12-03 (v4.180.1)</a></li>
 <li><a href="#since-2026-12-03-v41800">Since 2026-12-03 (v4.180.0)</a></li>
@@ -752,9 +753,25 @@ footer p { margin: 0; }
 <li><a href="#where-to-go-next">Where to go next</a></li>
 </ul>
 </details>
-<p><em>Updated 2026-12-03, v4.180.2. Newest first, back to v4.59.0. Older windows
+<p><em>Updated 2026-12-04, v4.181.0. Newest first, back to v4.59.0. Older windows
 are in git. The <a href="changelog.html">changelog</a> has per-release detail for the
 fourteen most recent releases.</em></p>
+<h2 id="since-2026-12-04-v41810">Since 2026-12-04 (v4.181.0)</h2>
+<p><strong>smartdiff's agent-only mode gets tabbed C++ right.</strong> It used to refuse
+or space out Edits to tab-indented files, which is most Unreal code. It
+also no longer loses an earlier agent edit to an older backup, picks
+<code>/model</code> as "the last message", or stays quiet after a failed shell
+command.</p>
+<p><strong>The diff page shows what really changed.</strong> Mode changes, copies,
+renames with unusual names and <code>diff -r</code> binary files show up.
+Line-ending and final-newline changes are labeled. In a Blueprint, a
+variable's tooltip, a map's value type, a soft reference and a
+parameter's type are reported, and two paths that end in the same name
+no longer read as identical.</p>
+<p><strong>Reading assets stays within its limits.</strong> A crafted file can't make
+the asset reader use hundreds of times its size in memory. Emptied
+arrays and a few older engine assets now read, and the editor fallback
+works from a folder with a space in its name.</p>
 <h2 id="since-2026-12-03-v41802">Since 2026-12-03 (v4.180.2)</h2>
 <p><strong>smartdiff renders the same page twice.</strong> A Blueprint's node, wire and
 variable rows came out in a different order on every run. Nodes and
@@ -1417,7 +1434,7 @@ and never overwritten. <a href="goals.html">Goals &amp; Status</a> tracks distan
 including the goals still unmet.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 11:29 PM PST / 2:29 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:12 AM PST / 5:12 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
