@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.7 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.8 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-21-smartdiffs-trail-mode-shows-the-unreal-assets-an-agent-changed-through-aethyr-v41770">2026-11-21 · smartdiff's trail mode shows the Unreal assets an agent changed through Aethyr (v4.177.0)</a></li>
 <li><a href="#2026-11-25-smartdiff-reads-blueprints-from-their-files-with-no-editor-v41780">2026-11-25 · smartdiff reads Blueprints from their files, with no editor (v4.178.0)</a></li>
 <li><a href="#2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</a></li>
 <li><a href="#2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</a></li>
@@ -702,41 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-04-smartdiffs-big-file-diffs-stay-fast-and-the-review-names-a-moved-asset-v41815">2026-12-04 · smartdiff's big-file diffs stay fast, and the review names a moved asset (v4.181.5)</a></li>
 <li><a href="#2026-12-04-smartdiff-stays-quick-on-files-of-values-that-repeat-v41816">2026-12-04 · smartdiff stays quick on files of values that repeat (v4.181.6)</a></li>
 <li><a href="#2026-12-04-smartdiff-splits-big-diffs-at-unique-lines-first-v41817">2026-12-04 · smartdiff splits big diffs at unique lines first (v4.181.7)</a></li>
+<li><a href="#2026-12-04-each-stretch-between-unique-lines-gets-gits-diff-first-v41818">2026-12-04 · Each stretch between unique lines gets git's diff first (v4.181.8)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-21-smartdiffs-trail-mode-shows-the-unreal-assets-an-agent-changed-through-aethyr-v41770">2026-11-21 · smartdiff's trail mode shows the Unreal assets an agent changed through Aethyr (v4.177.0)</h2>
-<p>The author planned this with an Aethyr-MCP change on 2026-11-20. An
-agent's asset edits through Aethyr reached the session record only as
-JSON replies, so trail mode, which exports just the agent's own work,
-showed none of them.</p>
-<p><strong>Assets in trail mode.</strong> <code>trail.py</code> reads <code>saved_packages</code> from each
-<code>mcp__*</code> tool result in a Claude Code transcript. Each entry names the
-SHA-1 and journal blob of the file before and after the save. Both sides
-are copied into <code>&lt;output&gt;/bp</code>, each checked against its hash first, and
-the range rule matches the one for files: the first save's before-image
-against the last save's after-image. <code>--export-assets</code> runs the headless
-export and puts the Blueprint diff on the page. A package the call
-deleted stages its old side only and lists as removed. A missing or
-mismatched blob is named under the partial results, never guessed at.</p>
-<p><strong>Safer staging.</strong> A <code>saved_packages</code> entry comes from a tool result, so
-its package name has to match a long package name, its extension has to
-be an asset extension, and each staged file has to resolve inside the
-export folder.</p>
-<p><code>bp_prepare.py</code>'s export command is now <code>export_command()</code>, shared by
-both paths. The new <code>smartdiff-trail-selftest.py</code> covers the reader, the
-range rule, the hash check, staging, deletes and the refused names.
-Aethyr's own live check fed real blobs from a headless editor through
-the same functions, and the page showed the Blueprint diff. Still open:
-one run from a real session record, which waits on a gate token. Copilot
-CLI sessions aren't read for assets yet, so the feature stays out of the
-Copilot export.</p>
-<p>Also in this release: the public README, the downloads page and
-QUICKSTART said five Claude Code seats and eight Copilot seats after the
-v4.175.0 seat removal. They now say four and seven.</p>
 <h2 id="2026-11-25-smartdiff-reads-blueprints-from-their-files-with-no-editor-v41780">2026-11-25 · smartdiff reads Blueprints from their files, with no editor (v4.178.0)</h2>
 <p>The author asked how smartdiff could avoid launching the editor, then
 whether reading the files directly was feasible, then for it to be
@@ -1130,9 +1101,23 @@ edits went from 9.8 seconds to 0.11, and its diff got narrower too.</p>
 at all are unchanged. They still take up to about 11 seconds with thousands
 of edits. A 2,000-case fuzz run with moved lines and lowered caps applies
 every result.</p>
+<h2 id="2026-12-04-each-stretch-between-unique-lines-gets-gits-diff-first-v41818">2026-12-04 · Each stretch between unique lines gets git's diff first (v4.181.8)</h2>
+<p>v4.181.7's release review passed it and found a step back it had brought
+in. When unique lines sit hundreds or a couple of thousand lines apart in
+repeated filler, each stretch between them went to difflib's exact
+matcher. On periodic lines that matcher can slip by a period, so 3 edits
+could read as nearly 2,000 changed rows, and the diff took up to 4 seconds.
+v4.181.6 had given 3 rows in 0.04.</p>
+<p>v4.181.7 never reached the mirror. v4.181.8 ships the anchors with the
+fix. Each stretch first matches its unchanged head and tail, so an
+untouched stretch costs nothing. What's left goes to Myers' search, the
+algorithm git uses by default, with difflib as the fallback. Every spacing
+we measured is back to 0.03 seconds, and none of 72 seeded cases
+comes out wider than v4.181.6. The reviewer's 18-second case now gives
+exactly its minimum, 6,000 rows for 3,000 replaced lines.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:25 AM PST / 9:25 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:38 AM PST / 9:38 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the

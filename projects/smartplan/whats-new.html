@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.7 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.8 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -758,14 +758,15 @@ footer p { margin: 0; }
 <li><a href="#where-to-go-next">Where to go next</a></li>
 </ul>
 </details>
-<p><em>Updated 2026-12-04, v4.181.7. Newest first, back to v4.59.0. Older windows
+<p><em>Updated 2026-12-04, v4.181.8. Newest first, back to v4.59.0. Older windows
 are in git. The <a href="changelog.html">changelog</a> has per-release detail for the
 fourteen most recent releases.</em></p>
 <h2 id="since-2026-12-04-v41815">Since 2026-12-04 (v4.181.5)</h2>
 <p><strong>Perforce diffs of big files stay fast.</strong> A 100,000-line file with
-hundreds of edits diffs in under a second again. Since v4.181.7 a big diff
+hundreds of edits diffs in under a second again. Since v4.181.8 a big diff
 splits at the lines found once on each side first, the way git's patience
-diff does, so thousands of edits in a source file take a fraction of a
+diff does, and diffs each stretch between them with git's own default
+algorithm. Thousands of edits in a source file take a fraction of a
 second. Files of values that repeat a lot take seconds, not minutes.</p>
 <p><strong>A review follows a moved Blueprint.</strong> smartreview's context pack names
 where a moved asset went, instead of parking its old path as not reviewed.</p>
@@ -1476,7 +1477,7 @@ and never overwritten. <a href="goals.html">Goals &amp; Status</a> tracks distan
 including the goals still unmet.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:25 AM PST / 9:25 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:38 AM PST / 9:38 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
