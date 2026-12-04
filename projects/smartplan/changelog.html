@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.6 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.7 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-19-smartdiff-reads-more-than-blueprints-and-a-move-no-longer-looks-like-a-new-wire-v41760">2026-11-19 · smartdiff reads more than Blueprints, and a move no longer looks like a new wire (v4.176.0)</a></li>
 <li><a href="#2026-11-21-smartdiffs-trail-mode-shows-the-unreal-assets-an-agent-changed-through-aethyr-v41770">2026-11-21 · smartdiff's trail mode shows the Unreal assets an agent changed through Aethyr (v4.177.0)</a></li>
 <li><a href="#2026-11-25-smartdiff-reads-blueprints-from-their-files-with-no-editor-v41780">2026-11-25 · smartdiff reads Blueprints from their files, with no editor (v4.178.0)</a></li>
 <li><a href="#2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</a></li>
@@ -702,35 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-04-smartdiff-shows-where-a-redirector-points-and-keeps-big-repetitive-diffs-small-v41814">2026-12-04 · smartdiff shows where a redirector points, and keeps big repetitive diffs small (v4.181.4)</a></li>
 <li><a href="#2026-12-04-smartdiffs-big-file-diffs-stay-fast-and-the-review-names-a-moved-asset-v41815">2026-12-04 · smartdiff's big-file diffs stay fast, and the review names a moved asset (v4.181.5)</a></li>
 <li><a href="#2026-12-04-smartdiff-stays-quick-on-files-of-values-that-repeat-v41816">2026-12-04 · smartdiff stays quick on files of values that repeat (v4.181.6)</a></li>
+<li><a href="#2026-12-04-smartdiff-splits-big-diffs-at-unique-lines-first-v41817">2026-12-04 · smartdiff splits big diffs at unique lines first (v4.181.7)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-19-smartdiff-reads-more-than-blueprints-and-a-move-no-longer-looks-like-a-new-wire-v41760">2026-11-19 · smartdiff reads more than Blueprints, and a move no longer looks like a new wire (v4.176.0)</h2>
-<p>Two asks from the author: turn a design note on generic graph-asset
-reading into a solution for smartdiff, and give Blueprints whose nodes
-or wires only moved a treatment that doesn't look like new connections.</p>
-<p><strong>Readers.</strong> <code>bp_export.py</code> now picks a reader by the asset's type or
-what it holds: <code>blueprint</code>, <code>material</code> for Materials and Material
-Functions, and <code>edgraph</code> for any other asset that saves editor graphs,
-like a Sound Cue. Each side's record says which reader ran and whether
-it worked. <code>diffview.py</code> trusts that record instead of looking for
-"Blueprint" in the class name. A revision that didn't load or didn't
-export now marks the file "Not compared" with the reason. It used to
-show every node as added, or no changes at all.</p>
-<p><strong>Moves.</strong> Wires compare as real connections, with reroute chains
-collapsed, and a cut-and-pasted node pairs with the one it replaced.
-Only a changed endpoint is a new wire. In the drawing a moved node gets
-a dotted grey outline and shows its old place on hover, a new route for
-an old connection draws dotted, and green and red are kept for real
-changes.</p>
-<p>Checked end to end on UE 5.8 with a Material, a Sound Cue and a
-Blueprint through the real export, and by screenshot. An Opus verifier
-found a crash on a deleted reroute-only graph in its first round, now
-fixed. The smartdiff self-test gains 34 checks. smartdiff's SKILL.md cap went from 6.5KB to
-6.75KB, recorded in the M4 table.</p>
 <h2 id="2026-11-21-smartdiffs-trail-mode-shows-the-unreal-assets-an-agent-changed-through-aethyr-v41770">2026-11-21 · smartdiff's trail mode shows the Unreal assets an agent changed through Aethyr (v4.177.0)</h2>
 <p>The author planned this with an Aethyr-MCP change on 2026-11-20. An
 agent's asset edits through Aethyr reached the session record only as
@@ -1138,9 +1115,24 @@ fuzz run with the caps lowered.</p>
 to about 33,000 changed rows, or 84,000 at the lowest.</p>
 <p>smartreview's redirector line no longer carries a double space when the
 evidence has no detail.</p>
+<h2 id="2026-12-04-smartdiff-splits-big-diffs-at-unique-lines-first-v41817">2026-12-04 · smartdiff splits big diffs at unique lines first (v4.181.7)</h2>
+<p>v4.181.6's release review passed it, and then the reviewer handed over the
+input behind its slowest timing: 100,000 lines of shared filler with a
+unique line every fifth row, and 3,000 edits. That took 18 seconds. Run on
+the whole file, difflib rescans most of what's left for each match it
+finds, and a file like that gives it thousands of short matches.</p>
+<p><code>p4_diff.py</code> now does what git's patience diff does first. Lines found
+exactly once on each side, in the same order, become anchors. Only the
+short stretches between them go to Myers' search or difflib. That case
+now takes 0.16 seconds. A source-shaped file of 60,000 lines with 3,000
+edits went from 9.8 seconds to 0.11, and its diff got narrower too.</p>
+<p>No shape we measured got slower or wider in any way that matters. Files with no unique lines
+at all are unchanged. They still take up to about 11 seconds with thousands
+of edits. A 2,000-case fuzz run with moved lines and lowered caps applies
+every result.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:14 AM PST / 9:14 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:25 AM PST / 9:25 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
