@@ -1136,9 +1136,9 @@ inside <code>-script="..."</code> so a path with a space would stay whole. In a
 real editor, the launcher turns <code>\"</code> into <code>"</code> and then quotes the whole
 value again, so the inner quote ended it and <code>bp_export.py</code> got no
 manifest at all. Every <code>--reader editor</code> run since v4.181.0 failed that
-way. The quotes are gone. <code>bp_export.py</code> already joins a spaced path
-back together, which the real run confirmed with a manifest under a
-folder whose name has a space.</p>
+way. The quotes are gone, and the manifest path goes in percent-encoded,
+so a double space, a tab or a non-ASCII folder name arrives intact. A
+real run confirmed it from a folder named <code>tools  dir ü 100%</code>.</p>
 <p><strong>The file reader matches the editor.</strong> Over five templates, 92 assets,
 1,060 wires and 1,850 pin defaults, <code>bp_read.py</code> and the editor now agree
 on every authored graph's nodes, wires and pin defaults. Getting there
@@ -1146,14 +1146,17 @@ fixed three small differences: a pin's default object is written as its
 bare path, a pin named None leaves its name out, and a material with no
 expressions yet reads as a material, not as unsupported. The page also
 stops drawing the compiler's leftover split-pin nodes, which an editor
-export holds inside a graph, as real nodes.</p>
+export holds inside a graph, as real nodes. The release review caught
+the first version of that filter dropping a Behavior Tree's decorators
+and services too, before it shipped. It now drops only a leftover with
+no node id.</p>
 <p>Two of the templates' Blueprints and their editor exports are now read
 self-test fixtures. They're Epic content, kept in the private repo's
 tests, which the public export leaves out. TODO.md's item for this check
 is ticked.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 3:41 AM PST / 6:41 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 4:17 AM PST / 7:17 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
