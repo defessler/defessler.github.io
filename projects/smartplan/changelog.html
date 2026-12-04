@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.9 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.10 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</a></li>
 <li><a href="#2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</a></li>
 <li><a href="#2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</a></li>
 <li><a href="#2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</a></li>
@@ -702,44 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-04-smartdiff-splits-big-diffs-at-unique-lines-first-v41817">2026-12-04 · smartdiff splits big diffs at unique lines first (v4.181.7)</a></li>
 <li><a href="#2026-12-04-each-stretch-between-unique-lines-gets-gits-diff-first-v41818">2026-12-04 · Each stretch between unique lines gets git's diff first (v4.181.8)</a></li>
 <li><a href="#2026-12-04-smartdiff-keeps-thousands-of-edits-in-repeated-lines-quick-and-narrow-v41819">2026-12-04 · smartdiff keeps thousands of edits in repeated lines quick and narrow (v4.181.9)</a></li>
+<li><a href="#2026-12-04-smartdiffs-trail-mode-reads-a-real-aethyr-session-and-dense-rewrites-stay-quick-v418110">2026-12-04 · smartdiff's trail mode reads a real Aethyr session, and dense rewrites stay quick (v4.181.10)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</h2>
-<p>The author asked for a refresh of all the data, the skills and the
-site, then a release.</p>
-<p><strong>The Copilot seats move up a version.</strong> GitHub made GPT-6.2 Sol and
-GPT-6.2 Astra GA on Copilot on 2026-11-17, later that day than the last
-sweep looked. Under the newest-version rule GPT-6.2 Sol now leads the
-planner and Mid seats, <code>[gpt-6.2-sol, gpt-6.1-sol, gpt-6-sol]</code>, and
-GPT-6.2 Astra leads the Reserve, <code>[gpt-6.2-astra, gpt-6-astra,
-claude-opus-5.5]</code>. A live probe on CLI 1.0.120 served <code>gpt-6.2-sol</code>.
-Astra is unprobed, which is a TODO, and neither is trialed in its seat.
-<code>check.md</code> and <code>cpp-gamedev-check.md</code> name the newest Sol as the
-cross-family judge, and <code>routing.md</code>'s Mid row says the newest Sol
-rather than a version. The pin comments on the Luna seats say
-<code>copilot help config</code> names their slugs, which it does from 1.0.120.</p>
-<p><strong>Data.</strong> A delta sweep re-read all seven areas, with an Opus refuter
-on every claimed change. Gemini 4 Neon is a new registry row, GA on the
-Gemini API and Copilot at 3 / 15 and not a seat. Gemini 4 Argon and
-Carbon bill 4 / 20 since their promo ended, and Google routes Argon to
-Carbon from 2026-12-15. Opus 4.8 fast mode is gone from the API and
-Copilot, and Claude Code's <code>/fast</code> covers Fable 5.2 at $16/$80. Opus 4.5
-retires 2027-01-22 and Sonnet 4.5 retired on the API, so the caching
-floors drop it. OpenAI bills GPT-5.6 Sol 5 / 30 while Copilot keeps
-4 / 20. Claude Code 2.1.332 moved the Foundry and Google Cloud aliases
-to 5.5, and the subagent fixes in 2.1.327, 2.1.330 and 2.1.333 join
-<code>claude-code.md</code>'s list. Microsoft's availability page lists 21 models,
-and declarative-agent skills are no longer marked preview. AA moved to
-v5.0.2 and vals.ai's board to 72 models. Note:
-research/2026-12-03-sweep.md.</p>
-<p><strong>Site.</strong> Both model guides, the budget page, Model Classes and the
-quick picks carry the new rows and prices. The quick picks add GPT-6.2
-Sol, GPT-6.2 Astra and Gemini 4 Neon with no score, since the frozen
-index never measured them. The rulebook is re-rendered.</p>
 <h2 id="2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</h2>
 <p>The author passed on five requests from a review of a pending
 Perforce changelist, where getting an exact base-against-current
@@ -1113,9 +1081,34 @@ remaining limit is a single inserted block of repeated lines longer than
 half a window. That still comes back wider than it is, though about a
 third narrower than before. A 4,000-case fuzz run with every limit varied, block
 inserts and moved lines applies every result.</p>
+<h2 id="2026-12-04-smartdiffs-trail-mode-reads-a-real-aethyr-session-and-dense-rewrites-stay-quick-v418110">2026-12-04 · smartdiff's trail mode reads a real Aethyr session, and dense rewrites stay quick (v4.181.10)</h2>
+<p><strong>The Aethyr trail check ran for real.</strong> A real Claude Code session in a
+scratch Aethyr host added a variable to a Blueprint through the Aethyr MCP.
+Then <code>trail.py</code> read that session's record and Aethyr's change journal.
+It ran on the host through the BuildPipeline gate, since a gate container
+has no Claude login, with your OK given through BuildPipeline.</p>
+<p>It caught a bug in <code>trail.py</code>. A transcript passed with <code>--session</code> was
+always read as if it were the session running the export, so the range
+ended before its newest message. In another session's record, that
+message is real work, and in a one-prompt <code>claude -p</code> session it's the
+only work there is. Now a session that isn't the one running <code>trail.py</code>
+is covered through its end. After the fix, both the file reader and the
+editor export show the Blueprint with its new variable. A change whose
+saved copy is missing from the journal is named under Partial results in
+plain words, not as a raw Python error.</p>
+<p><strong>Dense rewrites stay quick.</strong> v4.181.9's release review failed it, so it
+never reached the mirror. Once too many windows gave up, it handed the
+rest of the file to difflib whole, with no cap. A full rewrite of
+200,000 lines drawn from 150 values took 78 seconds, where v4.181.8 took 6.
+Its note that a full rewrite costs what it did before was wrong. Now
+difflib only ever sees one window at a time, and Myers' search is retried
+less and less often while it keeps failing. That rewrite takes 4.2
+seconds, 20,000 edits take 4.7 (v4.181.8 took 13.1), and every other
+rewrite we timed lands within 0.4 seconds of v4.181.8. This release also
+carries v4.181.9's windows.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:48 AM PST / 9:48 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 7:16 AM PST / 10:16 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the

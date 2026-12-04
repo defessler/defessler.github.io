@@ -111,7 +111,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
   <div class="hero">
     <h1>Every rule, one line each.</h1>
     <p>The smartplan family's skill bodies and references, rewritten as plain one-line statements. One rule or figure per line. Numbers, names, paths and commands are kept exactly as the source has them.</p>
-    <p class="meta"><b>2,527</b> lines across <b>18</b> skills and reference sets, taken from the v4.181.9 tree on 2026-12-04. Three sources aren't restated because they're already tables or checklists: <code>model-classes.md</code> (the price registry), <code>cpp-review-standards.md</code> and <code>web-ui-review-standards.md</code>.</p>
+    <p class="meta"><b>2,527</b> lines across <b>18</b> skills and reference sets, taken from the v4.181.10 tree on 2026-12-04. Three sources aren't restated because they're already tables or checklists: <code>model-classes.md</code> (the price registry), <code>cpp-review-standards.md</code> and <code>web-ui-review-standards.md</code>.</p>
   </div>
   <div class="filter">
     <input id="q" type="search" placeholder="Filter lines, for example: cache, Luna, fail-twice, 1.25x" aria-label="Filter lines" autocomplete="off">
@@ -3228,7 +3228,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <li value="91"><span class="t">trail.py exports only the agent&#x27;s edits from the session record.</span></li>
 <li value="92"><span class="t">It never reads live files, so a change before the agent&#x27;s first edit to a file, or after its last, cannot leak in.</span></li>
 <li value="93"><span class="t">A change between two agent edits can, and the run names it.</span></li>
-<li value="94"><span class="t">The boundary is the newest human message, usually the export request.</span></li>
+<li value="94"><span class="t">The boundary is the newest human message, usually the export request. In another session&#x27;s record it&#x27;s the end of the record, so the newest message counts too.</span></li>
 <li value="95"><span class="t">The count is in human messages. Tool results, subagent prompts, harness reminders, settings commands like <code>/model</code> and the person&#x27;s own <code>!</code> commands do not count. A command that starts work, like <code>/goal</code>, does.</span></li>
 <li value="96"><span class="t">The flag table has 5 rows.</span></li>
 <li value="97"><span class="t">With no <code>--session</code>, it reads the session running it.</span></li>
@@ -3236,7 +3236,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <li value="99"><span class="t">On Claude Code the transcript is named by <code>CLAUDE_CODE_SESSION_ID</code> under <code>~/.claude/projects/</code>, or under <code>CLAUDE_CONFIG_DIR</code> when set.</span></li>
 <li value="100"><span class="t">Subagent transcripts beside it are read too, counting toward the message that started them.</span></li>
 <li value="101"><span class="t">When one harness starts inside the other, both ids are inherited, and the most recently written transcript wins, since the parent waits on a tool call.</span></li>
-<li value="102"><span class="t"><code>--session &lt;folder or .jsonl&gt;</code> reads any other session.</span></li>
+<li value="102"><span class="t"><code>--session &lt;folder or .jsonl&gt;</code> reads any other session. It counts as another session unless its id is the one in the environment.</span></li>
 <li value="103"><span class="t">Evidence is the file before the edit plus the recorded patch.</span></li>
 <li value="104"><span class="t">Every removed and context line is checked against the before-image. A mismatch is refused, never guessed.</span></li>
 <li value="105"><span class="t">On Copilot, before-images come from <code>rewind-file-snapshots</code>, hash-checked.</span></li>
