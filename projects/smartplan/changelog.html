@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.11 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.12 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</a></li>
 <li><a href="#2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</a></li>
 <li><a href="#2026-12-04-smartdiff-bug-hunted-end-to-end-v41810">2026-12-04 · smartdiff, bug-hunted end to end (v4.181.0)</a></li>
 <li><a href="#2026-12-04-smartdiff-fixes-what-its-release-review-found-v41811">2026-12-04 · smartdiff fixes what its release review found (v4.181.1)</a></li>
@@ -702,34 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-04-smartdiff-keeps-thousands-of-edits-in-repeated-lines-quick-and-narrow-v41819">2026-12-04 · smartdiff keeps thousands of edits in repeated lines quick and narrow (v4.181.9)</a></li>
 <li><a href="#2026-12-04-smartdiffs-trail-mode-reads-a-real-aethyr-session-and-dense-rewrites-stay-quick-v418110">2026-12-04 · smartdiff's trail mode reads a real Aethyr session, and dense rewrites stay quick (v4.181.10)</a></li>
 <li><a href="#2026-12-04-smartdiff-resyncs-after-a-long-inserted-block-checked-on-9395-real-diffs-v418111">2026-12-04 · smartdiff resyncs after a long inserted block, checked on 9,395 real diffs (v4.181.11)</a></li>
+<li><a href="#2026-12-04-a-rewrite-of-a-few-valued-file-is-quick-again-v418112">2026-12-04 · A rewrite of a few-valued file is quick again (v4.181.12)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</h2>
-<p><strong>The review scripts find git and p4 themselves.</strong> On Windows, a bare
-<code>git</code> or <code>p4</code> runs a copy in the current folder before anything on
-PATH. The pack is meant to run from the project folder, so a <code>git.exe</code>
-left there would have run in place of the real one. smartreview's
-<code>ue_context.py</code> and smartdiff's <code>bp_prepare.py</code>, <code>diffview.py</code> and
-<code>trail.py</code> now look git and p4 up in full PATH folders only, never the
-current folder or one inside the project, and say so when no copy is
-left. On Windows only an <code>.exe</code> counts. A <code>.bat</code> or <code>.cmd</code> wrapper
-would run through cmd.exe, which Python doesn't quote arguments for, so
-a depot path with <code>&amp;</code> in it could start a command. v4.180.0's
-pre-publication review flagged the planting risk, and this release's
-review caught the wrapper case before it shipped.</p>
-<p><strong>Two tests the review asked for.</strong> The ue-context self-test now plants
-a <code>git</code> in a fixture project, both on PATH and as <code>.</code>, and checks it
-never runs. It also gives <code>--files</code> a path on another drive and checks
-the run exits 3 with a cause, and that a <code>.cmd</code>, <code>.bat</code> or <code>.com</code>
-wrapper ahead of git on PATH is never picked. It's at 38 checks.</p>
-<p><strong>The Getting Started review step shows the new report.</strong> Step 7's
-sample and video carry the <code>Engine:</code>, <code>Blueprint assets:</code> and
-<code>Build: not run</code> lines an Unreal review now writes. The video also pans
-the re-rendered turret demo.</p>
 <h2 id="2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</h2>
 <p><strong>Two renders of one change give the same page.</strong> The author asked for
 the open smartdiff issues to be fixed. <code>diffview.py</code> listed a Blueprint's
@@ -1081,9 +1059,30 @@ looked as if they didn't, but that was the checker: it didn't model git's
 marker for a file with no newline at the end, and <code>git apply</code> with the
 marker set matched all four exactly. The whole run took 18.8 seconds, and
 the slowest file, a 35,000-line C++ source, took 0.2.</p>
+<h2 id="2026-12-04-a-rewrite-of-a-few-valued-file-is-quick-again-v418112">2026-12-04 · A rewrite of a few-valued file is quick again (v4.181.12)</h2>
+<p>v4.181.11's release review passed it, and caught a claim in its note that
+wasn't true. Other shapes did stay within a quarter second, but a full
+rewrite of a file made of only two to four distinct lines did not. 100,000
+lines of two values took 6.9 seconds where v4.181.10 took 1.8, and 400,000
+took 27.</p>
+<p>The cause was chance. With only two distinct lines, a run of 16 lines
+repeats by accident across two unrelated files, because what matters is
+the number of pairs of positions, about ten billion here. Each chance match
+split the rewrite, and every piece then paid for a search that couldn't
+succeed.</p>
+<p>Two changes fix it without giving back v4.181.11's gains. The run is now
+long enough for the file's own variety that chance matches drop to about
+one. And when the matched runs cover under 1% of the file, which is what a
+rewrite's chance matches look like, a run counts only when it lines up
+with 4 more lines past it. A real unchanged stretch does that, a chance
+match almost never. Every rewrite we timed is back within half a second of
+v4.181.10, the long-block fix still holds, and dense edits keep v4.181.11's
+narrow diff. A rerun over the last 400 commits of the same three real
+repos, now 9,401 file diffs, rebuilds every new file exactly. Here <code>git
+apply</code> confirms each one the quick check can't settle.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 7:30 AM PST / 10:30 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 8:09 AM PST / 11:09 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
