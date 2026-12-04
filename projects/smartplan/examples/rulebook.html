@@ -111,7 +111,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
   <div class="hero">
     <h1>Every rule, one line each.</h1>
     <p>The smartplan family's skill bodies and references, rewritten as plain one-line statements. One rule or figure per line. Numbers, names, paths and commands are kept exactly as the source has them.</p>
-    <p class="meta"><b>2,527</b> lines across <b>18</b> skills and reference sets, taken from the v4.181.1 tree on 2026-12-04. Three sources aren't restated because they're already tables or checklists: <code>model-classes.md</code> (the price registry), <code>cpp-review-standards.md</code> and <code>web-ui-review-standards.md</code>.</p>
+    <p class="meta"><b>2,527</b> lines across <b>18</b> skills and reference sets, taken from the v4.181.3 tree on 2026-12-04. Three sources aren't restated because they're already tables or checklists: <code>model-classes.md</code> (the price registry), <code>cpp-review-standards.md</code> and <code>web-ui-review-standards.md</code>.</p>
   </div>
   <div class="filter">
     <input id="q" type="search" placeholder="Filter lines, for example: cache, Luna, fail-twice, 1.25x" aria-label="Filter lines" autocomplete="off">
@@ -3117,11 +3117,11 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <h3>Step 1: capture</h3>
 <ol>
 <li value="9"><span class="t">Git: copy the index to <code>&lt;work&gt;/idx</code>, then run <code>git add -N .</code> and <code>git diff HEAD -U5 --no-color --no-ext-diff --src-prefix=a/ --dst-prefix=b/</code> with <code>GIT_INDEX_FILE</code> pointed at the copy, so your own index and staged hunks are never touched.</span></li>
-<li value="10"><span class="t">Perforce, all opened files: <code>p4 diff -du5 &gt; &lt;work&gt;/session.diff</code>.</span></li>
-<li value="11"><span class="t">Perforce, one changelist: <code>p4 -F %depotFile% opened -c &lt;CL&gt; | p4 -x - diff -du5 &gt; &lt;work&gt;/session.diff</code>.</span></li>
-<li value="12"><span class="t">Files opened for add are not in <code>p4 diff</code>.</span></li>
-<li value="13"><span class="t">Append each added file with <code>git diff --no-index -U5 /dev/null &lt;localPath&gt; &gt;&gt; &lt;work&gt;/session.diff</code>.</span></li>
-<li value="14"><span class="t">Perforce, a shelved changelist: <code>p4 describe -S -du5 &lt;CL&gt; &gt; &lt;work&gt;/session.diff</code>.</span></li>
+<li value="10"><span class="t">Perforce, every opened file: <code>python &lt;this skill dir&gt;/scripts/p4_diff.py -o &lt;work&gt;/session.diff</code>.</span></li>
+<li value="11"><span class="t">Add <code>-c &lt;CL&gt;</code> for one changelist. When none of it is opened in this workspace, its shelf is read.</span></li>
+<li value="12"><span class="t"><code>--shelved</code> reads the shelf even when the changelist is opened here.</span></li>
+<li value="13"><span class="t">p4_diff reads both sides of each file, the old one with <code>p4 print</code> and the new one from the workspace or the shelf.</span></li>
+<li value="14"><span class="t">So adds, deletes and moves show, which <code>p4 diff -du</code> and <code>p4 describe -S -du</code> leave out.</span></li>
 </ol>
 <h3>Step 2: read Blueprints</h3>
 <ol>
@@ -3129,7 +3129,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <li value="16"><span class="t">The command is <code>python &lt;this skill dir&gt;/scripts/bp_prepare.py --project &lt;Game.uproject&gt; --out &lt;work&gt;/bp</code>.</span></li>
 <li value="17"><span class="t">Add <code>--p4</code> (and <code>-c &lt;CL&gt;</code>) for Perforce.</span></li>
 <li value="18"><span class="t">Add <code>--shelved</code> for a shelved changelist.</span></li>
-<li value="19"><span class="t"><code>--shelved</code> is automatic when the changelist has nothing opened.</span></li>
+<li value="19"><span class="t"><code>--shelved</code> is automatic when none of the changelist is opened in this workspace.</span></li>
 <li value="20"><span class="t">bp_prepare lists changed assets and pulls each old revision.</span></li>
 <li value="21"><span class="t">The old revision comes from git <code>HEAD</code> (smudging Git LFS pointers) or p4 <code>#have</code>.</span></li>
 <li value="22"><span class="t">For a shelf, the old revision is the one the shelf was based on, and the new one is the shelved file.</span></li>

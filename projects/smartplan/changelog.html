@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.2 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.3 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-11-the-last-research-area-is-read-so-every-pages-date-is-current-v41720">2026-11-11 · The last research area is read, so every page's date is current (v4.172.0)</a></li>
 <li><a href="#2026-11-17-smartdiff-names-events-as-the-editor-does-shows-one-final-diff-per-file-and-puts-review-findings-on-their-lines-v41730">2026-11-17 · smartdiff names events as the editor does, shows one final diff per file, and puts review findings on their lines (v4.173.0)</a></li>
 <li><a href="#2026-11-17-an-unreal-reviewer-seat-a-smartdiff-audit-and-the-data-six-days-fresher-v41740">2026-11-17 · An Unreal reviewer seat, a smartdiff audit, and the data six days fresher (v4.174.0)</a></li>
 <li><a href="#2026-11-17-one-reviewer-for-every-engine-detection-and-project-overlays-replace-the-unreal-seat-v41750">2026-11-17 · One reviewer for every engine: detection and project overlays replace the Unreal seat (v4.175.0)</a></li>
@@ -702,39 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-04-smartdiff-bug-hunted-end-to-end-v41810">2026-12-04 · smartdiff, bug-hunted end to end (v4.181.0)</a></li>
 <li><a href="#2026-12-04-smartdiff-fixes-what-its-release-review-found-v41811">2026-12-04 · smartdiff fixes what its release review found (v4.181.1)</a></li>
 <li><a href="#2026-12-04-smartdiff-checked-against-a-real-editor-and-its-editor-fallback-works-again-v41812">2026-12-04 · smartdiff checked against a real editor, and its editor fallback works again (v4.181.2)</a></li>
+<li><a href="#2026-12-04-smartdiffs-perforce-capture-checked-against-a-real-server-v41813">2026-12-04 · smartdiff's Perforce capture checked against a real server (v4.181.3)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-11-the-last-research-area-is-read-so-every-pages-date-is-current-v41720">2026-11-11 · The last research area is read, so every page's date is current (v4.172.0)</h2>
-<p>The author saw the Downloads page still reading as stale. Its bundles
-were current. The header badge wasn't: a page not tied to specific
-research areas shows the oldest area stamp, and token-efficiency had
-been held at 2026-11-02 because its pages weren't read through in the
-v4.170.0 sweep.</p>
-<p><strong>The area is read in full and restamped.</strong> A fifth reader went through
-eleven sources end to end against <code>caching.md</code>, and each finding was
-re-checked against the raw page. Nine statements moved:</p>
-<ul>
-<li>Three lists lacked Fable 5.2 and Mythos 5.2: the mid-conversation
-  system message, per-message effort, and the effort change that keeps
-  the cache in Claude Code, which the docs now give as "Fable 5.1 and
-  later".</li>
-<li>The prefix-edit 400 also covers Haiku 5.5 on newer accounts and Mythos
-  5.1 on every account.</li>
-<li><code>drop_block</code> is a stopgap, not the fix, since dropping blocks can raise
-  output tokens.</li>
-<li>A later fast-mode toggle isn't free. <code>caching.md</code> said it was.</li>
-<li>A move from Opus 5.5 to Sonnet 5.5 or Haiku 5.5 drops thinking blocks,
-  as does Fable 5.1 to Opus 5.5. Blocks from Sonnet 5.5, Haiku 5.5 and the
-  5.2 pair are bound to the account that made them.</li>
-</ul>
-<p><strong>The Downloads page said four bundles.</strong> There are three since ZCode
-left. Fixed.</p>
-<p>Leads that contradict nothing and didn't land are listed in
-<code>research/2026-11-11-sweep.md</code>.</p>
 <h2 id="2026-11-17-smartdiff-names-events-as-the-editor-does-shows-one-final-diff-per-file-and-puts-review-findings-on-their-lines-v41730">2026-11-17 · smartdiff names events as the editor does, shows one final diff per file, and puts review findings on their lines (v4.173.0)</h2>
 <p>Three asks from the author: the wrong event names on deleted nodes, a
 diff that is the final result rather than one per prompt, and
@@ -1154,9 +1127,52 @@ no node id.</p>
 self-test fixtures. They're Epic content, kept in the private repo's
 tests, which the public export leaves out. TODO.md's item for this check
 is ticked.</p>
+<h2 id="2026-12-04-smartdiffs-perforce-capture-checked-against-a-real-server-v41813">2026-12-04 · smartdiff's Perforce capture checked against a real server (v4.181.3)</h2>
+<p>The goal check after v4.181.2 named what still hadn't run for real: the
+Perforce capture, Anim Blueprint class defaults, and Blueprints from
+anything other than Epic's templates. Each one ran this time.</p>
+<p><strong>Perforce deletes and shelved adds reach the page.</strong> A free p4d
+r25.2 ran inside the gate's Linux container. Every form of the old
+step 1 left a file opened for delete off the page, and <code>p4 describe -S
+-du</code> printed no lines for a shelved add either. Step 1 now runs the new
+<code>p4_diff.py</code>, which reads both sides of each file and writes one
+git-style diff. An edit, an add, an empty add, a delete, a move, a
+binary file, a missing last newline and a path with a space and a <code>ü</code>
+all show, from every opened file, one changelist, and a shelf. The
+edit's lines match p4's own diff exactly. <code>tests/p4-check/run.sh</code>
+repeats it.</p>
+<p><strong>A shelf read from a second workspace is a shelf.</strong> The same server
+showed that <code>p4 opened -c &lt;CL&gt;</code> lists a changelist's files from every
+workspace. So <code>bp_prepare.py</code> and smartreview's <code>ue_context.py</code> took a
+shelf read from another workspace for opened files, and read workspace
+files that weren't there. Both now list this workspace's opened files
+and pick the changelist from that list.</p>
+<p><strong>smartreview's context pack finds changed functions in an opened
+Perforce change.</strong> A real <code>p4 diff -du</code> names the new side by its local
+path, which the line matcher never recognized, so an opened changelist
+found no changed function. The pack now takes its diff from
+<code>p4_diff.py</code>. It also splits text on newlines only, the bug smartdiff
+fixed in v4.180.2, which closes that TODO item.</p>
+<p><strong>Anim Blueprint class defaults read as the editor writes them.</strong> A None
+name is <code>""</code>, an empty array inside a struct is <code>Name=</code>, and a struct
+that carries the binary flag yet holds tags (<code>InputAlphaBoolBlend</code>) is
+read as tags. Across the five templates no class default now differs in
+value. Fields the file saves and the editor's text leaves out, like a
+function ref's <code>Class</code>, stay on the page, since a change to a saved
+value is a real change.</p>
+<p><strong>A redirector is a redirector, and the editor export cleans up after
+one.</strong> Aethyr-MCP's 34 test assets were the first real project content
+through the comparison, as copies in a scratch host. Loading a
+redirector in the editor hands back its target, so <code>bp_export.py</code> read
+the target's contents as the redirector's and then unloaded only the
+target. The staged copy stayed loaded and was left in
+<code>Content/__SmartDiffOld</code>. The export now records a redirector as one,
+as the file reader already did, and unloads the staged package by name,
+after a failed load too. Showing where a redirector points is a new TODO
+item.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 4:42 AM PST / 7:42 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 5:06 AM PST / 8:06 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
