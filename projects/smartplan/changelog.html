@@ -1170,9 +1170,22 @@ target. The staged copy stayed loaded and was left in
 as the file reader already did, and unloads the staged package by name,
 after a failed load too. Showing where a redirector points is a new TODO
 item.</p>
+<p><strong>What the release review found, fixed before the push.</strong> The Opus
+pre-publication review passed the diff and raised two majors. The first
+was that <code>p4_diff.py</code> matched every line with difflib's exact matcher,
+which slows quadratically on repetitive text: 20,000 C++-shaped lines took
+9.7 seconds where <code>p4 diff</code> took none. It now matches the common head and
+tail first, and lets difflib skip common lines in a changed middle past
+2,000 lines. The same 40,000-line case takes 0.1 seconds. The second was
+that the context pack credited a deleted file's lines to the file before
+it in the diff, which named unchanged functions as changed. It also read
+a removed line starting <code>--</code> as a header. Both are fixed, and quoted
+names read. Two minors are fixed too: a file name with <code>@</code>, <code>#</code>, <code>%</code> or
+<code>*</code> is shown as written rather than p4's escaped form, and the editor
+export compares package names without case.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 5:06 AM PST / 8:06 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 5:22 AM PST / 8:22 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
