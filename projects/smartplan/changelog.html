@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.1 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.2 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-11-the-newest-version-of-a-line-always-holds-its-seats-v41710">2026-11-11 · The newest version of a line always holds its seats (v4.171.0)</a></li>
 <li><a href="#2026-11-11-the-last-research-area-is-read-so-every-pages-date-is-current-v41720">2026-11-11 · The last research area is read, so every page's date is current (v4.172.0)</a></li>
 <li><a href="#2026-11-17-smartdiff-names-events-as-the-editor-does-shows-one-final-diff-per-file-and-puts-review-findings-on-their-lines-v41730">2026-11-17 · smartdiff names events as the editor does, shows one final diff per file, and puts review findings on their lines (v4.173.0)</a></li>
 <li><a href="#2026-11-17-an-unreal-reviewer-seat-a-smartdiff-audit-and-the-data-six-days-fresher-v41740">2026-11-17 · An Unreal reviewer seat, a smartdiff audit, and the data six days fresher (v4.174.0)</a></li>
@@ -702,34 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</a></li>
 <li><a href="#2026-12-04-smartdiff-bug-hunted-end-to-end-v41810">2026-12-04 · smartdiff, bug-hunted end to end (v4.181.0)</a></li>
 <li><a href="#2026-12-04-smartdiff-fixes-what-its-release-review-found-v41811">2026-12-04 · smartdiff fixes what its release review found (v4.181.1)</a></li>
+<li><a href="#2026-12-04-smartdiff-checked-against-a-real-editor-and-its-editor-fallback-works-again-v41812">2026-12-04 · smartdiff checked against a real editor, and its editor fallback works again (v4.181.2)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-11-the-newest-version-of-a-line-always-holds-its-seats-v41710">2026-11-11 · The newest version of a line always holds its seats (v4.171.0)</h2>
-<p>The author settled v4.170.0's open decision in one line: "always use the newest version of any specific model".
-Then: anything saying Fable 5.1 should say Fable, or the newest version
-where a number is needed.</p>
-<p><strong>The rule stops waiting on a score.</strong> <code>model-classes.md</code> § How to edit
-moved a line's seats to a new version once the harness served it "and
-its measured class meets the seat's". That clause is gone. A new version
-takes its line's seats when the harness serves it, and holds them while
-its class is unmeasured. Its Class cell still says Unclassified, since
-class comes from measured data only. An Unclassified row still can't
-take a seat its line never held.</p>
-<p><strong>Fable 5.2 holds the Max-tier row.</strong> It plans and diagnoses, by ask,
-exactly as Fable 5.1 did. Fable 5.1 becomes the fallback behind it. This
-matches what Claude Code already did: from 2.1.321 the <code>fable</code> alias
-serves 5.2.</p>
-<p><strong>Policy text names the line, not the version.</strong> <code>flow.md</code>'s lineup and
-Max row and <code>routing.md</code>'s Max row say Fable. So does the next version's
-arrival: nothing there needs an edit. Version numbers stay where the
-fact is about one version, such as a price, a cache rule or a board
-score.</p>
-<p>The two Copilot guides, the classes page, the quick-picks role marks and
-the rulebook follow. TODO.md's item is ticked.</p>
 <h2 id="2026-11-11-the-last-research-area-is-read-so-every-pages-date-is-current-v41720">2026-11-11 · The last research area is read, so every page's date is current (v4.172.0)</h2>
 <p>The author saw the Downloads page still reading as stale. Its bundles
 were current. The header badge wasn't: a page not tied to specific
@@ -1146,9 +1124,36 @@ these fixes passed with minors that are fixed too: a bad <code>--notes</code> fi
 is named as the input at fault, and calls with no id aren't paired. Four more settings commands
 (<code>/reload-skills</code>, <code>/tui</code>, <code>/list-agents</code>, <code>/artifacts</code>) no longer count
 as messages.</p>
+<h2 id="2026-12-04-smartdiff-checked-against-a-real-editor-and-its-editor-fallback-works-again-v41812">2026-12-04 · smartdiff checked against a real editor, and its editor fallback works again (v4.181.2)</h2>
+<p>The goal check after v4.181.1 pointed out that the editor-dependent
+paths had never run. They had been parked on a missing gate path. There
+is one: BuildPipeline's README runs a headless <code>UnrealEditor-Cmd</code> in a
+throwaway Windows container started from a host gate run. With it, the
+Blueprint reader was compared with the editor's own export of UE 5.8's
+Blueprint templates.</p>
+<p><strong>The editor fallback works again.</strong> v4.181.0 quoted the manifest path
+inside <code>-script="..."</code> so a path with a space would stay whole. In a
+real editor, the launcher turns <code>\"</code> into <code>"</code> and then quotes the whole
+value again, so the inner quote ended it and <code>bp_export.py</code> got no
+manifest at all. Every <code>--reader editor</code> run since v4.181.0 failed that
+way. The quotes are gone. <code>bp_export.py</code> already joins a spaced path
+back together, which the real run confirmed with a manifest under a
+folder whose name has a space.</p>
+<p><strong>The file reader matches the editor.</strong> Over five templates, 92 assets,
+1,060 wires and 1,850 pin defaults, <code>bp_read.py</code> and the editor now agree
+on every authored graph's nodes, wires and pin defaults. Getting there
+fixed three small differences: a pin's default object is written as its
+bare path, a pin named None leaves its name out, and a material with no
+expressions yet reads as a material, not as unsupported. The page also
+stops drawing the compiler's leftover split-pin nodes, which an editor
+export holds inside a graph, as real nodes.</p>
+<p>Two of the templates' Blueprints and their editor exports are now read
+self-test fixtures. They're Epic content, kept in the private repo's
+tests, which the public export leaves out. TODO.md's item for this check
+is ticked.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:56 AM PST / 5:56 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 3:41 AM PST / 6:41 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
