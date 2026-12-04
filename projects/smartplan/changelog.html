@@ -1139,14 +1139,16 @@ old as trail mode. Both session readers now type every field as they read
 it, so a record of the wrong shape becomes a per-file gap or is skipped.
 Anything deeper exits 1 with the cause, never a traceback. Copilot's
 reader no longer fails on a half-written last line, which a running
-session can have. A file-history backup name holding a path separator or
-<code>..</code> is ignored, so a transcript can't point trail at a file outside
-Claude Code's history folder. Four more settings commands
+session can have. A file-history backup is read only under the name
+shape Claude Code writes, so a transcript can't point trail at a file
+outside Claude Code's history folder, or at a device. A third review of
+these fixes passed with minors that are fixed too: a bad <code>--notes</code> file
+is named as the input at fault, and calls with no id aren't paired. Four more settings commands
 (<code>/reload-skills</code>, <code>/tui</code>, <code>/list-agents</code>, <code>/artifacts</code>) no longer count
 as messages.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:38 AM PST / 5:38 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:47 AM PST / 5:47 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
