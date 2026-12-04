@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.180.1 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.180.2 &middot; Updated 2026-12-03 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-11-smartdiffs-summary-and-notes-use-the-full-width-v41680">2026-11-11 · smartdiff's summary and notes use the full width (v4.168.0)</a></li>
 <li><a href="#2026-11-11-smartdiff-reads-a-shelved-changelist-names-every-file-and-shows-added-values-v41690">2026-11-11 · smartdiff reads a shelved changelist, names every file, and shows added values (v4.169.0)</a></li>
 <li><a href="#2026-11-11-fable-52-and-gemini-4-carbon-land-in-the-registry-and-the-data-is-eight-days-fresher-v41700">2026-11-11 · Fable 5.2 and Gemini 4 Carbon land in the registry, and the data is eight days fresher (v4.170.0)</a></li>
 <li><a href="#2026-11-11-the-newest-version-of-a-line-always-holds-its-seats-v41710">2026-11-11 · The newest version of a line always holds its seats (v4.171.0)</a></li>
@@ -702,27 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-03-gpt-62-takes-the-copilot-sol-and-astra-seats-and-the-data-is-sixteen-days-fresher-v41790">2026-12-03 · GPT-6.2 takes the Copilot Sol and Astra seats, and the data is sixteen days fresher (v4.179.0)</a></li>
 <li><a href="#2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</a></li>
 <li><a href="#2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</a></li>
+<li><a href="#2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-11-smartdiffs-summary-and-notes-use-the-full-width-v41680">2026-11-11 · smartdiff's summary and notes use the full width (v4.168.0)</h2>
-<p><strong>The 72-character cap is gone.</strong> The author asked for the page
-smartdiff renders to lose any max width, "in particular on the
-paragraphs". <code>diffview.py</code> capped <code>.summary p</code> and <code>.note p</code> at
-<code>max-width:72ch</code>, so the session summary and each file's intent note
-wrapped early on a wide window while the diff beside them ran edge to
-edge. That rule was the page's only width cap. The two
-<code>@media (max-width:...)</code> queries are layout breakpoints, and they stay.</p>
-<p><strong>The turret demo is re-rendered</strong> with <code>scripts/make_turret_demo.py</code>,
-so gate (aa) passes on the new <code>diffview.py</code> hash. The Getting Started
-videos aren't re-rendered yet. The turret scene shows the old wrap
-until <code>scripts/tutorial-videos.py</code> runs on a box with the fonts.</p>
-<p><strong>Also since v4.167.0.</strong> <code>ci-runner.ps1 -Uninstall</code> no longer stops
-when the scheduled task is already gone. On Windows PowerShell 5.1 a
-redirected <code>schtasks</code> error became a terminating one.</p>
 <h2 id="2026-11-11-smartdiff-reads-a-shelved-changelist-names-every-file-and-shows-added-values-v41690">2026-11-11 · smartdiff reads a shelved changelist, names every file, and shows added values (v4.169.0)</h2>
 <p>Three fixes from one field report: a Copilot session that rendered a
 shelved Perforce changelist and had to work around the skill to do it.</p>
@@ -1127,9 +1112,41 @@ wrapper ahead of git on PATH is never picked. It's at 38 checks.</p>
 sample and video carry the <code>Engine:</code>, <code>Blueprint assets:</code> and
 <code>Build: not run</code> lines an Unreal review now writes. The video also pans
 the re-rendered turret demo.</p>
+<h2 id="2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</h2>
+<p><strong>Two renders of one change give the same page.</strong> The author asked for
+the open smartdiff issues to be fixed. <code>diffview.py</code> listed a Blueprint's
+added, removed and changed nodes, and its variables, in set order, which
+follows Python's hash seed. Every re-render of the turret demo reordered
+those rows, and the diff hid any real change. Node and wire rows now
+follow the drawing beside them, top to bottom and then left to right.
+Variables keep their declared order, as the editor lists them. A
+self-test renders one change under two hash seeds and compares the
+pages.</p>
+<p><strong>A U+2028 in a Blueprint default no longer breaks the parse.</strong>
+<code>parse_t3d</code> split T3D text with <code>str.splitlines()</code>, which also breaks at
+U+2028, NEL and a form feed. A pin default holding one didn't just
+shift a line. It stopped the parse with a <code>ValueError</code>. It now splits on
+newlines only, like the diff parser. So do trail mode's readers for
+Claude Code and Copilot session records, where a split line dropped the
+whole record without a word, and the <code>agent-only.diff</code> writer.</p>
+<p><strong><code>agent-only.diff</code> is written as bytes.</strong> Text mode on Windows turned
+every LF into CRLF, so the patch didn't apply to the files it came
+from.</p>
+<p><strong>Trail mode's asset export, from v4.177.0's review.</strong> A blob is read
+only from the project's <code>Saved/Aethyr/Changes/blobs</code>. A package whose
+entry names no file is refused and says so. An uppercase hash matches.
+A missing editor, or one still running after 20 minutes, is a named
+warning and exit 2, never a traceback or a hang. A <code>.uproject</code> that
+can't be read means no editor, never a crash. When the project was
+found only from a file a tool named, <code>--export-assets</code> warns before it
+starts the editor, since the export clears that project's
+<code>Content/__SmartDiffOld</code>.</p>
+<p><strong>Still open.</strong> Checking <code>bp_read.py</code>'s wires against an editor export
+needs a wired Blueprint authored in UE 5.8. The live Aethyr run waits
+on a gate token or the author's go-ahead to run it on the host.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 3:11 PM PST / 6:11 PM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-03 11:25 PM PST / 2:25 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the

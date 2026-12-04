@@ -83,7 +83,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <body>
 <div class="layout">
 <nav id="nav" aria-label="Skills">
-  <p class="brand">smartplan rulebook<small>2,527 one-liners · 2026-12-03</small></p>
+  <p class="brand">smartplan rulebook<small>2,527 one-liners · 2026-12-04</small></p>
   <div class="nav-group">Router</div>
 <a href="#smartplan" data-sec="smartplan"><span>smartplan</span><span class="n">138</span></a>
 <div class="nav-group">Parts</div>
@@ -111,7 +111,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
   <div class="hero">
     <h1>Every rule, one line each.</h1>
     <p>The smartplan family's skill bodies and references, rewritten as plain one-line statements. One rule or figure per line. Numbers, names, paths and commands are kept exactly as the source has them.</p>
-    <p class="meta"><b>2,527</b> lines across <b>18</b> skills and reference sets, taken from the v4.180.0 tree on 2026-12-03. Three sources aren't restated because they're already tables or checklists: <code>model-classes.md</code> (the price registry), <code>cpp-review-standards.md</code> and <code>web-ui-review-standards.md</code>.</p>
+    <p class="meta"><b>2,527</b> lines across <b>18</b> skills and reference sets, taken from the v4.180.1 tree on 2026-12-04. Three sources aren't restated because they're already tables or checklists: <code>model-classes.md</code> (the price registry), <code>cpp-review-standards.md</code> and <code>web-ui-review-standards.md</code>.</p>
   </div>
   <div class="filter">
     <input id="q" type="search" placeholder="Filter lines, for example: cache, Luna, fail-twice, 1.25x" aria-label="Filter lines" autocomplete="off">
@@ -3244,13 +3244,13 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <li value="107"><span class="t">On Claude Code, before-images come from the Edit or Write result&#x27;s <code>originalFile</code>, then the previous edit in the chain, then <code>file-history</code> backups.</span></li>
 <li value="108"><span class="t">On Claude Code, patches come from <code>structuredPatch</code>.</span></li>
 <li value="109"><span class="t">On Claude Code, Unreal assets an MCP tool saved come from <code>saved_packages</code> in its result, with the SHA-1 and blob path of each side.</span></li>
-<li value="110"><span class="t">Both sides are copied from those blobs into <code>&lt;output&gt;/bp</code>, each checked against its hash first. A blob that&#x27;s missing (pruned after 7 days) or doesn&#x27;t match is refused.</span></li>
+<li value="110"><span class="t">Both sides are copied from those blobs into <code>&lt;output&gt;/bp</code>, each checked against its hash first. Only blobs in <code>Saved/Aethyr/Changes/blobs</code> are read. A blob that&#x27;s missing (pruned after 7 days), sits elsewhere or doesn&#x27;t match is refused, and so is an entry that names no file.</span></li>
 <li value="111"><span class="t">For assets the range rule is the same: the first save&#x27;s before-image against the last save&#x27;s after-image.</span></li>
 <li value="112"><span class="t">Each file is one comparison for the whole range, from before the first agent edit to after the last.</span></li>
 <li value="113"><span class="t">The page shows where the work ended up, never one diff per prompt.</span></li>
 <li value="114"><span class="t">A file that ends where it started is dropped.</span></li>
 <li value="115"><span class="t">A partial export exits 2 with a warning per gap.</span></li>
-<li value="116"><span class="t">Gaps are: a shell command ran, a patch mismatch or missing before-image, a tool edited files with no supported evidence, the person changed the proposed edit before accepting, the file changed between two agent edits, an asset&#x27;s blob is missing or fails its hash, or an asset was saved between two agent saves.</span></li>
+<li value="116"><span class="t">Gaps are: a shell command ran, a patch mismatch or missing before-image, a tool edited files with no supported evidence, the person changed the proposed edit before accepting, the file changed between two agent edits, an asset&#x27;s blob is missing, outside the store or fails its hash, an asset entry names no file, an asset was saved between two agent saves, or the headless editor didn&#x27;t start or ran past 20 minutes.</span></li>
 <li value="117"><span class="t">The page shows what was proved, and it marks each file that changed between two agent edits. Treat the rest as unreviewed.</span></li>
 <li value="118"><span class="t">Exit 1 means no export, with the cause on stderr.</span></li>
 <li value="119"><span class="t">Output is one timestamped folder under <code>--out</code>.</span></li>
@@ -3260,7 +3260,7 @@ li mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <li value="123"><span class="t"><code>index.html</code> is the same page <code>diffview.py</code> writes.</span></li>
 <li value="124"><span class="t"><code>bp/</code> holds <code>manifest.json</code>, both sides of each asset an MCP tool saved, and what <code>bp_read.py</code> read from them.</span></li>
 <li value="125"><span class="t">That puts the Blueprint diff on the page with no editor. A revision it can&#x27;t read is a warning, and the run exits 2. <code>--reader editor --export-assets</code> runs the headless editor export instead (Windows, 30 to 90 seconds).</span></li>
-<li value="126"><span class="t"><code>--project</code> names the <code>.uproject</code> when it can&#x27;t be found from the files, and <code>--editor</code> names <code>UnrealEditor-Cmd.exe</code>. Levels are listed but not read.</span></li>
+<li value="126"><span class="t"><code>--project</code> names the <code>.uproject</code> when it can&#x27;t be found from the working folder or the files, and <code>--editor</code> names <code>UnrealEditor-Cmd.exe</code>. A project found only from a file a tool named gets a warning before <code>--export-assets</code> starts the editor, which writes into and clears its <code>Content/__SmartDiffOld</code>. Levels are listed but not read.</span></li>
 <li value="127"><span class="t">The page lists source files only. <code>--all-files</code> adds docs and data.</span></li>
 <li value="128"><span class="t"><code>--notes</code> takes the same JSON as the main procedure.</span></li>
 <li value="129"><span class="t"><code>--review</code> takes the same smartreview report, shown as comments on their lines.</span></li>
