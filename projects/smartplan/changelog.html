@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.10 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.11 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</a></li>
 <li><a href="#2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</a></li>
 <li><a href="#2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</a></li>
 <li><a href="#2026-12-04-smartdiff-bug-hunted-end-to-end-v41810">2026-12-04 · smartdiff, bug-hunted end to end (v4.181.0)</a></li>
@@ -702,59 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-04-each-stretch-between-unique-lines-gets-gits-diff-first-v41818">2026-12-04 · Each stretch between unique lines gets git's diff first (v4.181.8)</a></li>
 <li><a href="#2026-12-04-smartdiff-keeps-thousands-of-edits-in-repeated-lines-quick-and-narrow-v41819">2026-12-04 · smartdiff keeps thousands of edits in repeated lines quick and narrow (v4.181.9)</a></li>
 <li><a href="#2026-12-04-smartdiffs-trail-mode-reads-a-real-aethyr-session-and-dense-rewrites-stay-quick-v418110">2026-12-04 · smartdiff's trail mode reads a real Aethyr session, and dense rewrites stay quick (v4.181.10)</a></li>
+<li><a href="#2026-12-04-smartdiff-resyncs-after-a-long-inserted-block-checked-on-9395-real-diffs-v418111">2026-12-04 · smartdiff resyncs after a long inserted block, checked on 9,395 real diffs (v4.181.11)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-12-03-a-blueprint-review-from-a-pending-changelist-with-node-cited-findings-v41800">2026-12-03 · A Blueprint review from a pending changelist, with node-cited findings (v4.180.0)</h2>
-<p>The author passed on five requests from a review of a pending
-Perforce changelist, where getting an exact base-against-current
-Blueprint diff took manual setup and a local export of the base. The
-goal they set: pick a pending changelist, get the semantic diff and the
-affected callers, and write a node-cited report without exporting
-anything by hand or guessing which checklist applies.</p>
-<p><strong>One command gathers the review's context.</strong> smartreview's new
-<code>scripts/ue_context.py --out &lt;work&gt;/ctx --p4 -c &lt;CL&gt;</code> (or git) writes a
-context pack: the engine version, the <code>.uproject</code> and <code>.uplugin</code>, each
-changed module's <code>Build.cs</code> dependencies, the <code>[CoreRedirects]</code>, the
-changed C++ functions and their callers, and the checklist each file
-takes. For every changed asset it runs smartdiff with no editor, from
-the exact base: the revision a shelf was made against, or <code>#have</code> by
-number, with a file that needs resolve named as a gap. It lists each
-name a Blueprint removed or renamed, and what still names it in C++ and
-in other assets' name tables. Its own calls run only p4 and git verbs
-that read, and it refuses any other before it starts. It writes only
-outside the project. For a Blueprint, smartdiff's <code>bp_prepare.py</code> adds
-<code>git lfs smudge</code>, which can fill the repo's LFS cache.</p>
-<p><strong>A Blueprint has its own checklist.</strong> The new
-<code>references/blueprint-review-standards.md</code> has eleven rows: control and
-data flow, disconnected and disabled nodes, defaults, latent and
-delegate behavior, replication and authority, hard references, renamed
-or removed bindings, Tick cost, casts and validity, and the Construction
-Script. A C++ file takes the C++ rows and an asset takes these.
-Neither gets its rows marked all N/A any more.</p>
-<p><strong>Findings cite nodes.</strong> An asset finding reads
-<code>&lt;asset&gt; · &lt;graph&gt; · &lt;node&gt;</code> and ends <code>(observed)</code> or
-<code>(not verified: &lt;why&gt;)</code>. smartdiff's new <code>--evidence</code> writes every
-asset change with its graph, node object name and NodeGuid, which is
-what a finding cites. <code>--review</code> shows those rows on their asset.</p>
-<p><strong>A review builds nothing.</strong> The report gains <code>Build: not run</code>, or the
-command that ran. A compile error with no build reads "won't compile
-(not built)". The editor export stays out of a read-only review unless
-the user asks.</p>
-<p><strong>Discovery.</strong> <code>copilot-export.sh</code> now fails if the bundle loses any
-file of the review chain. <code>copilot skill list</code> lists smartreview from
-the bundle. The Blueprint doc says how to reach Aethyr from a workspace
-root above the project.</p>
-<p><strong>Checked.</strong> The new <code>ue-context-selftest.py</code> runs a shelved changelist
-end to end against a stand-in p4 that serves the fixture Blueprint's
-two revisions, then an opened one and a git one, and holds the
-workspace byte for byte unchanged. It runs in oracle stage (l). The
-smartdiff self-tests check the evidence file and node-cited rows. This
-release also carries v4.179.0's pre-publication review fixes: the
-Copilot verifier profile's Sol references, and three dated notes.</p>
 <h2 id="2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</h2>
 <p><strong>The review scripts find git and p4 themselves.</strong> On Windows, a bare
 <code>git</code> or <code>p4</code> runs a copy in the current folder before anything on
@@ -1106,9 +1059,31 @@ less and less often while it keeps failing. That rewrite takes 4.2
 seconds, 20,000 edits take 4.7 (v4.181.8 took 13.1), and every other
 rewrite we timed lands within 0.4 seconds of v4.181.8. This release also
 carries v4.181.9's windows.</p>
+<h2 id="2026-12-04-smartdiff-resyncs-after-a-long-inserted-block-checked-on-9395-real-diffs-v418111">2026-12-04 · smartdiff resyncs after a long inserted block, checked on 9,395 real diffs (v4.181.11)</h2>
+<p><strong>A long block insert comes back the size it is.</strong> In a file of a few
+repeated lines, a block of thousands of new lines left the windows out of
+step for the rest of the file. No single line was unique enough to line
+them back up, so a 5,000-line insert with 200 edits read as 124,220
+changed rows. <code>p4_diff.py</code> now also anchors on runs of 16 lines that occur
+once on each side. Such a run is almost always unique, even in filler.
+The same change reads as 5,388 rows, and three 3,000-line blocks with 500
+edits read as 9,922 rows where v4.181.10 gave 208,006. Deleted blocks
+behave the same. A stretch with one tiny side and one huge side, which is
+what a block leaves behind, goes straight to difflib, indexed on the
+small side.</p>
+<p><strong>Checked on real changes.</strong> We ran every modified text file in the last
+400 commits of three real repos through <code>file_diff</code>: this one,
+Aethyr-MCP's C++ plugin and BuildPipeline. That's 9,395 file diffs.
+9,212 came out the same size as git's own diff and 159 smaller. 24 came
+out larger, by at most a tenth. Overall that's 8% fewer changed rows than
+git's. Every diff rebuilds the real new file byte for byte. Four first
+looked as if they didn't, but that was the checker: it didn't model git's
+marker for a file with no newline at the end, and <code>git apply</code> with the
+marker set matched all four exactly. The whole run took 18.8 seconds, and
+the slowest file, a 35,000-line C++ source, took 0.2.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 7:16 AM PST / 10:16 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 7:30 AM PST / 10:30 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
