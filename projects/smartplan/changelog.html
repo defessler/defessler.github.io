@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.3 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.4 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-17-smartdiff-names-events-as-the-editor-does-shows-one-final-diff-per-file-and-puts-review-findings-on-their-lines-v41730">2026-11-17 · smartdiff names events as the editor does, shows one final diff per file, and puts review findings on their lines (v4.173.0)</a></li>
 <li><a href="#2026-11-17-an-unreal-reviewer-seat-a-smartdiff-audit-and-the-data-six-days-fresher-v41740">2026-11-17 · An Unreal reviewer seat, a smartdiff audit, and the data six days fresher (v4.174.0)</a></li>
 <li><a href="#2026-11-17-one-reviewer-for-every-engine-detection-and-project-overlays-replace-the-unreal-seat-v41750">2026-11-17 · One reviewer for every engine: detection and project overlays replace the Unreal seat (v4.175.0)</a></li>
 <li><a href="#2026-11-19-smartdiff-reads-more-than-blueprints-and-a-move-no-longer-looks-like-a-new-wire-v41760">2026-11-19 · smartdiff reads more than Blueprints, and a move no longer looks like a new wire (v4.176.0)</a></li>
@@ -702,50 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-04-smartdiff-fixes-what-its-release-review-found-v41811">2026-12-04 · smartdiff fixes what its release review found (v4.181.1)</a></li>
 <li><a href="#2026-12-04-smartdiff-checked-against-a-real-editor-and-its-editor-fallback-works-again-v41812">2026-12-04 · smartdiff checked against a real editor, and its editor fallback works again (v4.181.2)</a></li>
 <li><a href="#2026-12-04-smartdiffs-perforce-capture-checked-against-a-real-server-v41813">2026-12-04 · smartdiff's Perforce capture checked against a real server (v4.181.3)</a></li>
+<li><a href="#2026-12-04-smartdiff-shows-where-a-redirector-points-and-keeps-big-repetitive-diffs-small-v41814">2026-12-04 · smartdiff shows where a redirector points, and keeps big repetitive diffs small (v4.181.4)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-17-smartdiff-names-events-as-the-editor-does-shows-one-final-diff-per-file-and-puts-review-findings-on-their-lines-v41730">2026-11-17 · smartdiff names events as the editor does, shows one final diff per file, and puts review findings on their lines (v4.173.0)</h2>
-<p>Three asks from the author: the wrong event names on deleted nodes, a
-diff that is the final result rather than one per prompt, and
-smartreview's findings shown as comments on the lines they name.</p>
-<p><strong>Events carry the editor's name.</strong> T3D saves an overridden event by
-its function, so a removed wire read <code>Event ReceiveBeginPlay.then</code>
-where the editor says <code>Event BeginPlay</code>. <code>node_title</code> now drops the
-<code>Receive</code> or <code>K2_</code> prefix, spaces End Play and component events the
-way the editor does, and titles component-bound, actor-bound, input
-key, input action and input axis events by what they listen to. Those
-used to fall through to a bare class name like <code>ComponentBoundEvent</code>,
-so two removed overlap events couldn't be told apart. A removed wire
-also names its nodes from the old revision now. A custom event renamed
-in the same change used to show its new name on a wire that only the
-old one had.</p>
-<p><strong>One comparison per file in agent-only mode.</strong> <code>trail.py</code> joined a
-file's edits only while each began exactly where the last ended. A
-hand edit or a formatter in between split the file into one diff per
-prompt. Each file is now one comparison from before the first agent
-edit in the range to after the last. A change between two agent edits
-sits inside it, so the run names the file and exits 2 rather than
-splitting it. SKILL.md says to render one page for the range.</p>
-<p><strong>Review findings sit on their lines.</strong> <code>diffview.py --review</code> and
-<code>trail.py --review</code> take smartreview's report as written, or JSON
-findings, and put each one under the line it names, on its own side
-in the split view. A finding on a line the diff doesn't show sits above
-its file, and one on no file in the diff sits above the file list. The
-header counts them, a file with comments always opens, and <code>n</code> and <code>p</code>
-step through them. smartreview's SKILL.md points at the flag.</p>
-<p><code>smartdiff-selftest.py</code> gains 21 checks: seven event titles, no event
-left under its function name on the planted page, the removed wire's
-old name, and twelve on review comments (rows in both views, both side
-blocks, the counts, the keys, a skipped Ambiguous line, and JSON
-findings on a removed line and on a Blueprint). Two trail tests now
-expect one comparison and a warning where they expected a split. Not
-tried on a real UE export here. The event titles follow the engine's
-DisplayName metadata as of UE 5.8, at time of writing, so a project
-event with its own DisplayName still shows its function name.</p>
 <h2 id="2026-11-17-an-unreal-reviewer-seat-a-smartdiff-audit-and-the-data-six-days-fresher-v41740">2026-11-17 · An Unreal reviewer seat, a smartdiff audit, and the data six days fresher (v4.174.0)</h2>
 <p>Three asks from the author the same day: a deep audit of smartdiff,
 a refresh of the data, skills, agents and site, and a reviewer that
@@ -1183,9 +1145,38 @@ a removed line starting <code>--</code> as a header. Both are fixed, and quoted
 names read. Two minors are fixed too: a file name with <code>@</code>, <code>#</code>, <code>%</code> or
 <code>*</code> is shown as written rather than p4's escaped form, and the editor
 export compares package names without case.</p>
+<h2 id="2026-12-04-smartdiff-shows-where-a-redirector-points-and-keeps-big-repetitive-diffs-small-v41814">2026-12-04 · smartdiff shows where a redirector points, and keeps big repetitive diffs small (v4.181.4)</h2>
+<p>The goal check after v4.181.3 pointed at what that release left open: a
+redirector showed only its class name, a big file of repeated lines
+could still balloon, and an array of one struct shape still read as a
+hash.</p>
+<p><strong>A move reads as a move.</strong> A move or rename in Unreal leaves a
+redirector at the old path, so a changelist that moves a Blueprint
+changes that path from a Blueprint to a redirector. The page used to
+read that as every node removed. Now it says the path held the
+Blueprint and is now a redirector to the new path. A redirector on both
+sides shows where it points, and a changed target shows both. The file
+reader takes the target from the redirector's own bytes, checked on four
+real ones from Aethyr-MCP's test content, a chain and a dangling one
+among them.</p>
+<p><strong>A small edit to a big file stays small.</strong> <code>p4_diff.py</code> now tries
+Myers' diff on a changed middle past 2,000 lines. Its cost follows the
+number of edits, not the lines, and its result is exact. A 2-line change
+in 30,000 lines of nothing but braces and blanks used to show as 29,901
+lines replaced. It now shows as 2, in under a tenth of a second. Past
+1,000 edits it falls back to difflib's faster mode, which is still
+correct. Sixty random edits on repetitive files each give a diff that
+applies.</p>
+<p><strong>Arrays of tag-holding structs read.</strong> A struct that carries the
+binary flag yet holds tags now reads in an array too, element by
+element. Across the 882 assets in the test hosts, one read changed: a
+Niagara system's list of external functions, which used to show as a
+hash.</p>
+<p>The Aethyr trail check still waits on a live session with the Aethyr
+MCP. No recorded asset save exists on this machine to test against.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 5:28 AM PST / 8:28 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 5:43 AM PST / 8:43 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
