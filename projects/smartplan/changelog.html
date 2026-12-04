@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.0 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.1 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-11-fable-52-and-gemini-4-carbon-land-in-the-registry-and-the-data-is-eight-days-fresher-v41700">2026-11-11 · Fable 5.2 and Gemini 4 Carbon land in the registry, and the data is eight days fresher (v4.170.0)</a></li>
 <li><a href="#2026-11-11-the-newest-version-of-a-line-always-holds-its-seats-v41710">2026-11-11 · The newest version of a line always holds its seats (v4.171.0)</a></li>
 <li><a href="#2026-11-11-the-last-research-area-is-read-so-every-pages-date-is-current-v41720">2026-11-11 · The last research area is read, so every page's date is current (v4.172.0)</a></li>
 <li><a href="#2026-11-17-smartdiff-names-events-as-the-editor-does-shows-one-final-diff-per-file-and-puts-review-findings-on-their-lines-v41730">2026-11-17 · smartdiff names events as the editor does, shows one final diff per file, and puts review findings on their lines (v4.173.0)</a></li>
@@ -702,52 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-03-a-git-or-p4-left-in-a-project-cant-run-in-place-of-the-real-one-v41801">2026-12-03 · A git or p4 left in a project can't run in place of the real one (v4.180.1)</a></li>
 <li><a href="#2026-12-03-smartdiff-renders-the-same-page-twice-and-trail-mode-hardens-its-asset-export-v41802">2026-12-03 · smartdiff renders the same page twice, and trail mode hardens its asset export (v4.180.2)</a></li>
 <li><a href="#2026-12-04-smartdiff-bug-hunted-end-to-end-v41810">2026-12-04 · smartdiff, bug-hunted end to end (v4.181.0)</a></li>
+<li><a href="#2026-12-04-smartdiff-fixes-what-its-release-review-found-v41811">2026-12-04 · smartdiff fixes what its release review found (v4.181.1)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-11-fable-52-and-gemini-4-carbon-land-in-the-registry-and-the-data-is-eight-days-fresher-v41700">2026-11-11 · Fable 5.2 and Gemini 4 Carbon land in the registry, and the data is eight days fresher (v4.170.0)</h2>
-<p>A delta sweep, asked as "refresh the data and then cut a release". Four
-Sonnet readers went to primary sources for what moved since 2026-11-03,
-and every claimed change was re-fetched first-hand before it landed.
-Full note: <code>research/2026-11-11-sweep.md</code>.</p>
-<p><strong>Fable 5.2 is in the registry, Unclassified and not a seat.</strong> Anthropic
-released it on 2026-11-09 at 8 / 40, 20% under Fable 5.1, with cache
-reads at 0.20. It tops Artificial Analysis's index and vals.ai's
-Terminal-Bench. It has no score on the frozen v4.3.2 scale, so by the
-class rule it holds no seat and Fable 5.1 keeps the Max-tier row. Claude
-Code 2.1.321 already points the <code>fable</code> alias at it, so a by-ask Fable
-dispatch there runs 5.2 unless it names <code>claude-fable-5-1</code>. TODO.md
-carries that as an open decision. Mythos 5.2 gets a lineup row.</p>
-<p><strong><code>best</code> is no longer a Fable.</strong> From 2.1.321 <code>best</code> resolves to
-whatever <code>opus</code> is. <code>claude-code.md</code> said Fable 5.1. <code>seat-map.py</code>'s
-alias table moves with it, so the cost ceiling prices <code>fable</code> at 8 / 40.</p>
-<p><strong>Copilot.</strong> Fable 5.2 is GA from 2026-11-09 on Pro+ and up, off by
-default on Business and Enterprise. Gemini 4 Carbon is GA from
-2026-11-10 at 2 / 0.10 / 10 until 2026-12-01, then double. CLI stable is
-1.0.109. Both guides gain a row for each, and the quick-picks marks are
-regenerated from a 2026-11-11 snapshot that carries both with no score.</p>
-<p><strong>M365 Copilot has a full Claude ladder.</strong> Copilot Studio's harness table
-grew from thirteen models to twenty, with Opus 5.5, Sonnet 5.5 and Haiku
-5.5 on it. <code>m365-copilot.md</code> no longer says the bottom Claude rung is
-Sonnet.</p>
-<p><strong>Boards.</strong> Artificial Analysis labels its index v5.0.1 and eleven
-registry figures moved by up to 0.7. vals.ai's Terminal-Bench board is
-dated 2026-11-09 with 63 models, so ranks moved. tbench.ai runs
-Terminal-Bench 4.1 now. Rows that bold a 4.0 figure say so and quote the
-4.1 score beside it.</p>
-<p><strong>The cache reference</strong> gains Fable 5.2's rules: a 0.025× read, a prefix
-check on every account, and thinking blocks no other model reads.</p>
-<p><strong>Housekeeping.</strong> The eight RECHECK markers due 2026-11-08 were re-read.
-Six move to 2026-12-11 and two are dropped as settled. Six of seven
-areas are restamped. token-efficiency keeps 2026-11-02, since its
-thinking and prompting pages weren't read through. Two gate (i) caps go
-up for the new facts: <code>claude-code.md</code> to 24.5KB and <code>copilot.md</code> to
-27.75KB. <code>docs/model-classes.md</code> reads its Copilot column from a
-2026-11-11 cut, the first since 2026-10-08. <code>check-cross-page.py</code> learns
-the three new names, after Fable 5.2's 8 / 40 folded into Fable 5.</p>
 <h2 id="2026-11-11-the-newest-version-of-a-line-always-holds-its-seats-v41710">2026-11-11 · The newest version of a line always holds its seats (v4.171.0)</h2>
 <p>The author settled v4.170.0's open decision in one line: "always use the newest version of any specific model".
 Then: anything saying Fable 5.1 should say Fable, or the newest version
@@ -1157,9 +1117,30 @@ project with a real Blueprint revision pair. A sweep over 5,265 engine
 and host assets shows no crashes and no new failures, and the three old
 UE4 assets now read. The turret demo, the rulebook and video 07 are
 re-rendered.</p>
+<h2 id="2026-12-04-smartdiff-fixes-what-its-release-review-found-v41811">2026-12-04 · smartdiff fixes what its release review found (v4.181.1)</h2>
+<p>The Opus pre-publication review of v4.181.0 passed it, with three minor
+regressions that v4.181.0 itself brought in. All three are fixed before
+the mirror push, each with a self-test check that fails on v4.181.0.</p>
+<p><strong>An emptied file stays modified.</strong> v4.181.0 reads one hunk from or to
+nothing as an add or a delete, for <code>diff -ruN</code> and <code>p4 describe</code>, which
+name neither. It also did that for <code>git diff</code>, which states both itself,
+so a file emptied there read as deleted. Trail mode did the same, and it
+knows from the session record whether the file existed, so it now says.</p>
+<p><strong>A blob under another spelling of the project stages.</strong> The new text
+check on a blob path compared it only with the store path as written.
+Aethyr writes the path the editor resolved, so a project reached through
+a junction or a <code>subst</code> drive refused every real blob. Either spelling of
+the store now passes, and <code>..</code>, outside and UNC paths are still refused.</p>
+<p><strong>A malformed edit record is a gap, not a crash.</strong> v4.181.0 reads every
+agent edit in the session before choosing a range, so one bad record
+anywhere ended the run with a traceback. Any record of the wrong shape is
+now a per-file evidence gap, inside the chosen range as well as outside
+it, which v4.180.2 didn't cover either. Four more settings commands
+(<code>/reload-skills</code>, <code>/tui</code>, <code>/list-agents</code>, <code>/artifacts</code>) no longer count
+as messages.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:12 AM PST / 5:12 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:30 AM PST / 5:30 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
