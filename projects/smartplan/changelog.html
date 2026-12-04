@@ -668,7 +668,7 @@ footer p { margin: 0; }
 <a href="m365-setup.html">M365 Agents</a>
 <a class="current aside" href="whats-new.html">Details</a>
 <a href="https://github.com/defessler/smartplan">GitHub</a>
-<span class="stamp">v4.181.5 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
+<span class="stamp">v4.181.6 &middot; Updated 2026-12-04 &middot; <span class="fresh" data-checked="2026-12-03" title="The date someone last re-read the vendor's own pages for the facts on this page. Green under 7 days, amber 7 to 29, red 30 or more.">Facts checked 2026-12-03</span></span>
 <a class="dl-btn" href="downloads.html">Download</a>
 
 </div>
@@ -688,7 +688,6 @@ footer p { margin: 0; }
 <details class="page-toc" open>
 <summary>On this page</summary>
 <ul>
-<li><a href="#2026-11-17-one-reviewer-for-every-engine-detection-and-project-overlays-replace-the-unreal-seat-v41750">2026-11-17 · One reviewer for every engine: detection and project overlays replace the Unreal seat (v4.175.0)</a></li>
 <li><a href="#2026-11-19-smartdiff-reads-more-than-blueprints-and-a-move-no-longer-looks-like-a-new-wire-v41760">2026-11-19 · smartdiff reads more than Blueprints, and a move no longer looks like a new wire (v4.176.0)</a></li>
 <li><a href="#2026-11-21-smartdiffs-trail-mode-shows-the-unreal-assets-an-agent-changed-through-aethyr-v41770">2026-11-21 · smartdiff's trail mode shows the Unreal assets an agent changed through Aethyr (v4.177.0)</a></li>
 <li><a href="#2026-11-25-smartdiff-reads-blueprints-from-their-files-with-no-editor-v41780">2026-11-25 · smartdiff reads Blueprints from their files, with no editor (v4.178.0)</a></li>
@@ -702,36 +701,13 @@ footer p { margin: 0; }
 <li><a href="#2026-12-04-smartdiffs-perforce-capture-checked-against-a-real-server-v41813">2026-12-04 · smartdiff's Perforce capture checked against a real server (v4.181.3)</a></li>
 <li><a href="#2026-12-04-smartdiff-shows-where-a-redirector-points-and-keeps-big-repetitive-diffs-small-v41814">2026-12-04 · smartdiff shows where a redirector points, and keeps big repetitive diffs small (v4.181.4)</a></li>
 <li><a href="#2026-12-04-smartdiffs-big-file-diffs-stay-fast-and-the-review-names-a-moved-asset-v41815">2026-12-04 · smartdiff's big-file diffs stay fast, and the review names a moved asset (v4.181.5)</a></li>
+<li><a href="#2026-12-04-smartdiff-stays-quick-on-files-of-values-that-repeat-v41816">2026-12-04 · smartdiff stays quick on files of values that repeat (v4.181.6)</a></li>
 </ul>
 </details>
 <p>History for the
 <a href="https://github.com/defessler/smartplan/blob/main/.claude/skills/smartplan/SKILL.md"><code>smartplan</code></a>
 skill, one section per release, oldest first. The fourteen most recent entries
 live here. Everything older is in git.</p>
-<h2 id="2026-11-17-one-reviewer-for-every-engine-detection-and-project-overlays-replace-the-unreal-seat-v41750">2026-11-17 · One reviewer for every engine: detection and project overlays replace the Unreal seat (v4.175.0)</h2>
-<p>The author asked whether the new Unreal reviewer should be a mechanism
-instead of a special seat, then pointed out that <code>EngineAssociation</code>
-often isn't set. Both answers landed.</p>
-<p><strong>Detection.</strong> smartreview's C++ standards doc now resolves the Engine
-itself: stated by the project, else detected from project files, else
-<code>vanilla</code>. A new stdlib script, <code>smartreview/scripts/ue_engine.py</code>,
-finds the <code>.uproject</code>, <code>.uplugin</code> or <code>*.Build.cs</code> and works out the
-engine version even when <code>EngineAssociation</code> is empty or a build id.
-It tries an engine tree above the project, the binaries' <code>BuildId</code>, the
-editor log, the engine that saved the assets, and the one engine
-installed, and it lists every probe's answer with any conflicts. Oracle
-stage (l) plants each case. smartcheck-cpp and smartbrief resolve the
-Engine Profile the same way when a brief leaves it out.</p>
-<p><strong>Mechanism.</strong> A standards doc can add steps the driver runs, and the
-C++ doc's Unreal procedure (version, <code>Build.cs</code> and config, header-checked
-deprecations, Blueprints through smartdiff) moved there from the seat.
-A project's own rules go in an overlay, <code>REVIEW-STANDARDS.md</code> with an
-<code>Extends:</code> line, rather than a fork or a seat.</p>
-<p><strong>The seat is gone.</strong> <code>smartreview-unreal</code> left both harnesses, and the
-Copilot profile count is back to seven. On the Unreal fixture, in a
-project with an empty <code>EngineAssociation</code> and a brief that never said
-Unreal, the plain verifier caught all 7 gradeable seeds, the same as the
-seat, for 157,433 tokens.</p>
 <h2 id="2026-11-19-smartdiff-reads-more-than-blueprints-and-a-move-no-longer-looks-like-a-new-wire-v41760">2026-11-19 · smartdiff reads more than Blueprints, and a move no longer looks like a new wire (v4.176.0)</h2>
 <p>Two asks from the author: turn a design note on generic graph-asset
 reading into a solution for smartdiff, and give Blueprints whose nodes
@@ -1145,9 +1121,26 @@ Blueprint, smartreview's pack used to tell the reviewer to file the old
 path under Ambiguous as not reviewed. It now says the path is a redirector,
 names where it points, and asks the review to follow the asset to its new
 path.</p>
+<h2 id="2026-12-04-smartdiff-stays-quick-on-files-of-values-that-repeat-v41816">2026-12-04 · smartdiff stays quick on files of values that repeat (v4.181.6)</h2>
+<p>v4.181.5's release review passed it and timed one more shape: a file
+whose lines each repeat often, but not often enough for difflib to skip
+them. Think 100,000 lines drawn from 150 values. v4.181.5 sent that shape
+straight to difflib, which took 3 seconds for 3 edits and 21 for 3,000.
+That time grows with the square of the file.</p>
+<p><code>p4_diff.py</code> now estimates difflib's cost before it starts. When the cost
+is high, Myers' search goes first, so the 3 edits come back as 3 lines in
+0.1 seconds. When there are too many edits for the search, difflib skips
+the most repeated lines until its cost fits a cap. The 3,000-edit case
+now takes about 9 seconds and stays close to the real edits. A 300,000-line
+file of that shape takes 11. Every result applies, including a 1,500-case
+fuzz run with the caps lowered.</p>
+<p>A tighter cap doesn't pay. It saves a few seconds and widens the same diff
+to about 33,000 changed rows, or 84,000 at the lowest.</p>
+<p>smartreview's redirector line no longer carries a double space when the
+evidence has no detail.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:01 AM PST / 9:01 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 6:14 AM PST / 9:14 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
