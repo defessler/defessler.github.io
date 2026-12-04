@@ -1131,16 +1131,22 @@ check on a blob path compared it only with the store path as written.
 Aethyr writes the path the editor resolved, so a project reached through
 a junction or a <code>subst</code> drive refused every real blob. Either spelling of
 the store now passes, and <code>..</code>, outside and UNC paths are still refused.</p>
-<p><strong>A malformed edit record is a gap, not a crash.</strong> v4.181.0 reads every
+<p><strong>A malformed session record is a gap, not a crash.</strong> v4.181.0 reads every
 agent edit in the session before choosing a range, so one bad record
-anywhere ended the run with a traceback. Any record of the wrong shape is
-now a per-file evidence gap, inside the chosen range as well as outside
-it, which v4.180.2 didn't cover either. Four more settings commands
+anywhere ended the run with a traceback. The re-review of the fix found
+more shapes that crashed before any edit was replayed, most of them as
+old as trail mode. Both session readers now type every field as they read
+it, so a record of the wrong shape becomes a per-file gap or is skipped.
+Anything deeper exits 1 with the cause, never a traceback. Copilot's
+reader no longer fails on a half-written last line, which a running
+session can have. A file-history backup name holding a path separator or
+<code>..</code> is ignored, so a transcript can't point trail at a file outside
+Claude Code's history folder. Four more settings commands
 (<code>/reload-skills</code>, <code>/tui</code>, <code>/list-agents</code>, <code>/artifacts</code>) no longer count
 as messages.</p>
 </main>
 <footer>
-<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:30 AM PST / 5:30 AM EST</p>
+<p>smartplan · MIT · generated from repo markdown · Built 2026-12-04 2:38 AM PST / 5:38 AM EST</p>
 </footer>
 <script>
 /* Freshness badges. Colored in the browser, not at build time, because the
